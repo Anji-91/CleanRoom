@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy — CleanRoom</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>CleanRoom</span></a>
+  <nav><a href="./">Open app</a><a href="README.html">Guide</a><a href="https://github.com/Anji-91/CleanRoom">GitHub</a></nav>
+</header>
+<main>
+<section class="hero"><h1>0 bytes uploaded. Check it yourself.</h1>
+<p class="lead">CleanRoom has no server for your files, no analytics, no cookies, no ads and no login. Your documents never leave your device.</p></section>
+<section class="card"><h2>30-second check</h2>
+<ol>
+  <li>Press <kbd>F12</kbd> (Windows) or <kbd>Cmd+Option+I</kbd> (Mac) → <strong>Network</strong> → <strong>All</strong>.</li>
+  <li>Make a harmless test file containing a unique word like <code>CLEANROOM_TEST_1234</code>.</li>
+  <li>Run any CleanRoom job and search the Network panel for that word. It never appears.</li>
+  <li>Switch to <strong>Offline</strong> and run the job again. It still works.</li>
+</ol></section>
+<section class="card"><h2>What happens to your files</h2>
+<p>Your browser reads the file locally, processes it in this tab's memory, and gives you a download. Refreshing or closing the tab erases it. Installing the offline app caches only CleanRoom's own program files — never your documents.</p></section>
+<section class="card simple"><h2>What we never do</h2>
+<p>We never sell or store your files, never run cloud AI on them, never ask for an email address, and never connect to crypto wallets.</p></section>
+<section class="card simple"><h2>The Proof Report</h2>
+<p>Every run gives you a report with the SHA-256 fingerprint of each input and output and a plain list of metadata fields removed. It is a helpful audit trail, not a legal certificate — always double-check sensitive documents before sharing.</p>
+<p class="hint">Bundled open-source code: pdf-lib (MIT, see <code>lib/PDF-LIB-LICENSE.md</code>). Everything else is MIT licensed in this repository.</p></section>
+</main>
+<footer class="footer"><p>CleanRoom — MIT License · Free forever · No data collection.</p></footer>
+</body>
+</html>
