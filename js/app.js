@@ -44,8 +44,10 @@
       var li = document.createElement('li');
       var info = document.createElement('div');
       var name = document.createElement('strong');
+      name.className = 'fname';
       name.textContent = file.name;
       var size = document.createElement('small');
+      size.className = 'fsize';
       size.textContent = B.formatBytes(file.size);
       info.appendChild(name);
       info.appendChild(size);
@@ -64,6 +66,15 @@
     });
     $('clear-files').hidden = state.files.length === 0;
     $('start-btn').disabled = state.files.length === 0;
+    $('queue-count').textContent = 'QUEUE ' + state.files.length;
+  }
+
+  function setProgress(percent, mode, note) {
+    document.documentElement.style.setProperty('--progress', percent + '%');
+    var meter = $('meter');
+    meter.classList.toggle('running', mode === 'running');
+    meter.classList.toggle('done', mode === 'done');
+    if (note) $('meter-note').textContent = note;
   }
 
   function addFiles(fileList) {
@@ -111,52 +122,69 @@
     state.records.forEach(function (r) {
       var li = document.createElement('li');
       var info = document.createElement('div');
-      info.className = 'result-info';
-      var title = document.createElement('strong');
-      title.textContent = r.inputName;
-      info.appendChild(title);
 
-      var status = document.createElement('small');
-      status.className = r.status === 'done' ? 'ok' : 'bad';
-      status.textContent = r.status === 'done' ? 'Done' : 'Needs attention';
-      info.appendChild(status);
+      var title = document.createElement('div');
+      title.className = 'r-head';
+      title.textContent = r.inputName;
+      var sizes = document.createElement('span');
+      sizes.className = 'r-sizes';
+      sizes.textContent = B.formatBytes(r.inputBytes.length) + ' → ' +
+        (r.outputBytes ? B.formatBytes(r.outputBytes.length) : '—');
+      info.appendChild(title);
+      info.appendChild(sizes);
+
+      var proof = document.createElement('div');
+      var status = document.createElement('span');
+      status.className = 'r-state ' + (r.status === 'done' ? 'ok' : 'bad');
+      status.textContent = r.status === 'done' ? 'Processed locally' : 'Needs attention';
+      proof.appendChild(status);
 
       if (r.note) {
-        var note = document.createElement('small');
+        var note = document.createElement('span');
+        note.className = 'r-note';
         note.textContent = r.note;
-        info.appendChild(note);
+        proof.appendChild(note);
       }
       if (r.found && r.found.length) {
         var ul = document.createElement('ul');
+        ul.className = 'r-proof';
         r.found.forEach(function (f) {
-          var item = document.createElement('small');
-          item.textContent = '• ' + f;
+          var item = document.createElement('li');
+          item.textContent = '— ' + f;
           ul.appendChild(item);
         });
-        info.appendChild(ul);
+        proof.appendChild(ul);
+      }
+      if (r.shaBefore) {
+        var hash = document.createElement('span');
+        hash.className = 'r-hash';
+        hash.textContent = 'SHA-256  ' + r.shaBefore.slice(0, 16) + '… → ' +
+          (r.shaAfter ? r.shaAfter.slice(0, 16) + '…' : '—');
+        proof.appendChild(hash);
       }
       li.appendChild(info);
+      li.appendChild(proof);
 
+      var actions = document.createElement('div');
+      actions.className = 'r-actions';
       if (r.status === 'done' && r.outputBytes) {
-        var wrap = document.createElement('div');
-        wrap.className = 'btn-row';
         var dl = document.createElement('button');
         dl.type = 'button';
-        dl.className = 'btn secondary';
-        dl.textContent = 'Download ' + r.outputName;
+        dl.className = 'btn';
+        dl.textContent = '↓ ' + r.outputName;
         dl.onclick = function () { B.download(r.outputBytes, r.outputName); };
-        wrap.appendChild(dl);
+        actions.appendChild(dl);
 
         (r.extraFiles || []).forEach(function (extra) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.className = 'btn secondary';
-          b.textContent = 'Download ' + extra.name;
+          b.className = 'btn';
+          b.textContent = '↓ ' + extra.name;
           b.onclick = function () { B.download(extra.data, extra.name); };
-          wrap.appendChild(b);
+          actions.appendChild(b);
         });
-        li.appendChild(wrap);
       }
+      li.appendChild(actions);
       list.appendChild(li);
     });
   }
@@ -218,11 +246,13 @@
       $('results').hidden = true;
       $('start-btn').disabled = true;
       var total = state.files.length;
+      setProgress(4, 'running', 'Local engine active · still 0 bytes sent');
 
       var chain = Promise.resolve();
       state.files.forEach(function (file, index) {
         chain = chain.then(function () {
-          $('status').textContent = 'Working on ' + (index + 1) + ' of ' + total + ' — ' + file.name;
+          $('status').textContent = 'Processing ' + (index + 1) + ' / ' + total + ' — ' + file.name;
+          setProgress(Math.round((index / total) * 90) + 4, 'running', 'Local engine active · still 0 bytes sent');
           return runOne(file, opts).then(function (record) {
             state.records.push(record);
           });
@@ -231,10 +261,12 @@
 
       chain.then(function () {
         state.proof = C.Proof.build(state.records, state.jobLabel);
+        setProgress(100, 'done', 'Finished locally. 0 bytes sent.');
         $('status').textContent = 'Finished. Everything stayed on your device.';
         renderResults();
         $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }).catch(function (err) {
+        setProgress(0, '', 'Processing stopped.');
         $('status').textContent = 'Something went wrong: ' + err.message;
       }).finally(function () {
         $('start-btn').disabled = false;

@@ -2,31 +2,51 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy — CleanRoom</title><link rel="stylesheet" href="css/style.css">
+<title>Privacy — CleanRoom</title><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>CleanRoom</span></a>
-  <nav><a href="./">Open app</a><a href="README.html">Guide</a><a href="https://github.com/Anji-91/CleanRoom">GitHub</a></nav>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="top-rule" aria-hidden="true"></div>
+<header class="masthead">
+  <a class="lockup" href="./"><span class="mark" aria-hidden="true"><span></span></span>
+  <span class="wordmark">CLEANROOM</span><span class="spec">LOCAL BENCH · V1</span></a>
+  <nav><a href="./">Open bench</a><a href="README.html">Guide</a><a href="https://github.com/Anji-91/CleanRoom">Source</a></nav>
 </header>
-<main>
-<section class="hero"><h1>0 bytes uploaded. Check it yourself.</h1>
-<p class="lead">CleanRoom has no server for your files, no analytics, no cookies, no ads and no login. Your documents never leave your device.</p></section>
-<section class="card"><h2>30-second check</h2>
-<ol>
-  <li>Press <kbd>F12</kbd> (Windows) or <kbd>Cmd+Option+I</kbd> (Mac) → <strong>Network</strong> → <strong>All</strong>.</li>
-  <li>Make a harmless test file containing a unique word like <code>CLEANROOM_TEST_1234</code>.</li>
-  <li>Run any CleanRoom job and search the Network panel for that word. It never appears.</li>
-  <li>Switch to <strong>Offline</strong> and run the job again. It still works.</li>
-</ol></section>
-<section class="card"><h2>What happens to your files</h2>
-<p>Your browser reads the file locally, processes it in this tab's memory, and gives you a download. Refreshing or closing the tab erases it. Installing the offline app caches only CleanRoom's own program files — never your documents.</p></section>
-<section class="card simple"><h2>What we never do</h2>
-<p>We never sell or store your files, never run cloud AI on them, never ask for an email address, and never connect to crypto wallets.</p></section>
-<section class="card simple"><h2>The Proof Report</h2>
-<p>Every run gives you a report with the SHA-256 fingerprint of each input and output and a plain list of metadata fields removed. It is a helpful audit trail, not a legal certificate — always double-check sensitive documents before sharing.</p>
-<p class="hint">Bundled open-source code: pdf-lib (MIT, see <code>lib/PDF-LIB-LICENSE.md</code>). Everything else is MIT licensed in this repository.</p></section>
+<main id="main">
+  <section class="thesis">
+    <div class="thesis-main"><h1>Zero bytes <em>sent.</em></h1>
+    <p>CleanRoom has no file server, no analytics, no cookies, no ads and no login. Your documents never leave your device.</p></div>
+    <div class="thesis-side" aria-hidden="true"><span class="micro">NO TRACKERS</span><span class="micro">NO CDN</span></div>
+  </section>
+  <div class="progress-rule" aria-hidden="true"></div>
+  <section class="verify" style="margin-top:1.5rem">
+    <div class="panel-head"><span class="micro">VERIFY THE CLAIM</span><span class="micro">30 SECONDS</span></div>
+    <ol style="margin:1rem 1.25rem 0 2.2rem;padding:0;color:var(--muted)">
+      <li>Press <kbd>F12</kbd> (Windows) or <kbd>Cmd+Option+I</kbd> (Mac) → <strong>Network</strong> → <strong>All</strong>.</li>
+      <li>Make a harmless test file containing a unique word like <code>CLEANROOM_TEST_1234</code>.</li>
+      <li>Run a procedure and search the Network panel for that word. It never appears.</li>
+      <li>Switch to <strong>Offline</strong> and run it again. It still works.</li>
+    </ol>
+  </section>
+  <section class="verify">
+    <div class="panel-head"><span class="micro">WHERE FILES GO</span><span class="micro">NOWHERE</span></div>
+    <p>Your browser reads the file locally, processes it in this tab's memory, and gives you a download. Refreshing or closing the tab erases it. Installing the offline app caches only CleanRoom's own program files — never your documents.</p>
+  </section>
+  <section class="verify">
+    <div class="panel-head"><span class="micro">WHAT WE NEVER DO</span><span class="micro">EVER</span></div>
+    <p>We never sell or store your files, never run cloud AI on them, never ask for an email address, and never connect to crypto wallets or tokens.</p>
+  </section>
+  <section class="verify">
+    <div class="panel-head"><span class="micro">PROOF LEDGER</span><span class="micro">HONEST BOUNDS</span></div>
+    <p>Every run gives you a report with the SHA-256 fingerprint of each input and output and a plain list of metadata fields removed. It is a helpful audit trail, not a legal certificate — always double-check sensitive documents before sharing.</p>
+    <p class="hint" style="margin-left:1.25rem">Bundled open-source code: pdf-lib (MIT, <code>lib/PDF-LIB-LICENSE.md</code>). Everything else in this repository is MIT licensed.</p>
+  </section>
 </main>
-<footer class="footer"><p>CleanRoom — MIT License · Free forever · No data collection.</p></footer>
+<footer class="footer">
+  <div><strong>CLEANROOM</strong> <span class="micro">· A PRIVATE WORK BENCH</span></div>
+  <nav><a href="./">Bench</a><a href="README.html">Guide</a><a href="https://github.com/Anji-91/CleanRoom">Source</a><a href="https://github.com/Anji-91/CleanRoom/archive/refs/heads/main.zip">Offline ZIP</a></nav>
+  <span class="micro">MIT LICENSE · NO DATA COLLECTION</span>
+</footer>
 </body>
 </html>

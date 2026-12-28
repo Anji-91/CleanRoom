@@ -3,149 +3,216 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f5132">
-  <meta name="description" content="CleanRoom fixes your photos, PDFs and documents on your own device. No uploads, no account, no ads, works offline.">
-  <title>CleanRoom — Fix your files, keep them private</title>
+  <meta name="theme-color" content="#16232b">
+  <meta name="description" content="CleanRoom: a private processing bench for your files. Remove hidden metadata, make documents readable, prepare uploads. Nothing leaves your device.">
+  <title>CleanRoom — Nothing leaves this room</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
+  <div class="top-rule" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="brand" href="./">
-      <img src="icon.svg" alt="" width="34" height="34">
-      <span>CleanRoom</span>
+  <header class="masthead">
+    <a class="lockup" href="./" aria-label="CleanRoom home">
+      <span class="mark" aria-hidden="true"><span></span></span>
+      <span class="wordmark">CLEANROOM</span>
+      <span class="spec">LOCAL BENCH · V1</span>
     </a>
     <nav aria-label="Main navigation">
-      <a href="PRIVACY.html">Privacy</a>
       <a href="README.html">Guide</a>
-      <a href="https://github.com/Anji-91/CleanRoom">GitHub</a>
+      <a href="PRIVACY.html">Privacy</a>
+      <a href="https://github.com/Anji-91/CleanRoom">Source</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <h1>Your files. Your device. Zero uploads.</h1>
-      <p class="lead">Pick a job, drop your files, and get clean results with a proof report. Nothing is ever sent to a server — you can even turn off the internet.</p>
-      <p class="badges"><span>No account</span><span>No ads</span><span>No tracking</span><span>Free forever</span><span>Works offline</span></p>
+    <section class="thesis">
+      <div class="thesis-main">
+        <h1>Nothing leaves <em>this room.</em></h1>
+        <p>Pick a procedure. Drop your files. Get clean copies and a signed proof slip — all inside this browser tab.</p>
+      </div>
+      <div class="thesis-side" aria-hidden="true">
+        <span class="micro">NO SERVER · NO ACCOUNT · NO ADS</span>
+        <span class="micro">OFFLINE AFTER FIRST LOAD</span>
+        <span class="micro">OPEN SOURCE · MIT</span>
+      </div>
     </section>
+
+    <div class="progress-rule" id="progress-rule" aria-hidden="true"></div>
 
     <form id="app-form" novalidate>
-      <!-- STEP 1 -->
-      <section class="card" aria-labelledby="step1">
-        <h2 id="step1"><span class="num">1</span> What do you want to do?</h2>
-        <div class="jobs" role="radiogroup" aria-label="Choose a job">
-          <label class="job">
-            <input type="radio" name="job" value="clean" checked>
-            <strong>Clean before sharing</strong>
-            <span>Remove hidden camera, GPS, author and comment data from photos, PDFs and Office files.</span>
-          </label>
-          <label class="job">
-            <input type="radio" name="job" value="readable">
-            <strong>Make it easy to read</strong>
-            <span>Turn a document into a large-print PDF and a clean page for low vision or screen readers.</span>
-          </label>
-          <label class="job">
-            <input type="radio" name="job" value="upload">
-            <strong>Ready to upload</strong>
-            <span>Make a photo fit an exact KB limit, convert format, or print a 4×6 passport photo sheet.</span>
-          </label>
-        </div>
-      </section>
+      <div class="bench">
+        <!-- PROCEDURE INDEX -->
+        <aside class="index-panel" aria-label="Choose a procedure">
+          <div class="panel-head">
+            <span class="micro">PROCEDURE INDEX</span>
+            <span class="micro">SELECT ONE</span>
+          </div>
 
-      <!-- STEP 2 -->
-      <section class="card" aria-labelledby="step2">
-        <h2 id="step2"><span class="num">2</span> Simple choices</h2>
-
-        <div id="opt-clean" class="options">
-          <label class="check">
-            <input type="checkbox" id="redact-pii">
-            <span>Also hide email addresses and phone numbers in text files (.txt, .csv, .html, .json)</span>
-          </label>
-        </div>
-
-        <div id="opt-readable" class="options" hidden>
-          <label for="font-size">Large-print text size</label>
-          <select id="font-size">
-            <option value="16">16 pt — comfortable</option>
-            <option value="20" selected>20 pt — large</option>
-            <option value="24">24 pt — extra large</option>
-          </select>
-          <p class="hint">Creates both a PDF and an accessible HTML page. PDF text uses Western Latin; HTML keeps every language.</p>
-        </div>
-
-        <div id="opt-upload" class="options" hidden>
-          <div class="grid">
-            <label>Output format
-              <select id="out-format">
-                <option value="jpeg" selected>JPG</option>
-                <option value="webp">WebP</option>
-                <option value="png">PNG</option>
-              </select>
+          <div class="procedures" role="radiogroup" aria-label="Choose a procedure">
+            <label class="proc">
+              <input type="radio" name="job" value="clean" checked>
+              <span class="proc-code">CR—01</span>
+              <span class="proc-body">
+                <strong>Clean before sharing</strong>
+                <span>Strip camera, GPS, author and comment data from photos, PDFs and Office files.</span>
+              </span>
+              <span class="proc-dot" aria-hidden="true"></span>
             </label>
-            <label>Maximum KB (optional)
-              <input type="number" id="target-kb" min="1" max="50000" placeholder="e.g. 240">
+            <label class="proc">
+              <input type="radio" name="job" value="readable">
+              <span class="proc-code">CR—02</span>
+              <span class="proc-body">
+                <strong>Make it easy to read</strong>
+                <span>Large-print PDF and accessible page for low vision, family or screen readers.</span>
+              </span>
+              <span class="proc-dot" aria-hidden="true"></span>
             </label>
-            <label>Maximum width/height in px (optional)
-              <input type="number" id="max-edge" min="50" max="8000" placeholder="e.g. 1600">
-            </label>
-            <label>Passport print sheet (optional)
-              <select id="passport-sheet">
-                <option value="">None — just resize / compress</option>
-                <option value="uscis">USCIS 2×2 inch (6 photos on 4×6)</option>
-                <option value="eu">35×45 mm (6 photos on 4×6)</option>
-              </select>
+            <label class="proc">
+              <input type="radio" name="job" value="upload">
+              <span class="proc-code">CR—03</span>
+              <span class="proc-body">
+                <strong>Ready to upload</strong>
+                <span>Hit an exact KB limit, convert a photo, or print a 4×6 passport sheet.</span>
+              </span>
+              <span class="proc-dot" aria-hidden="true"></span>
             </label>
           </div>
-          <p class="hint">Works with JPG, PNG and WebP. EXIF/GPS is removed automatically.</p>
-        </div>
-      </section>
 
-      <!-- STEP 3 -->
-      <section class="card" aria-labelledby="step3">
-        <h2 id="step3"><span class="num">3</span> Drop your files</h2>
-        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop files here or press Enter to choose files">
-          <strong>Drop files here</strong>
-          <span>or use the buttons below</span>
-          <input type="file" id="file-input" multiple hidden>
-          <input type="file" id="folder-input" webkitdirectory directory multiple hidden>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn secondary" id="choose-files">Choose files</button>
-          <button type="button" class="btn secondary" id="choose-folder">Choose a folder</button>
-          <button type="button" class="btn ghost" id="clear-files" hidden>Clear list</button>
-        </div>
-        <ul id="file-list" class="file-list" aria-live="polite"></ul>
-        <button type="submit" class="btn primary big" id="start-btn" disabled>Start</button>
-        <p id="status" class="status" role="status" aria-live="polite"></p>
-      </section>
+          <!-- SIGNATURE ELEMENT: the upload meter that never moves -->
+          <div class="meter" id="meter" role="status" aria-live="polite">
+            <div class="meter-top">
+              <span class="micro">OUTBOUND DATA</span>
+              <span class="meter-value">0 B SENT</span>
+            </div>
+            <div class="ticks" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <p class="meter-note" id="meter-note">Processing happens on your device.</p>
+          </div>
+        </aside>
+
+        <!-- WORK SURFACE -->
+        <section class="surface" aria-label="Work surface">
+          <div class="panel-head">
+            <span class="micro">WORK SURFACE</span>
+            <span class="micro" id="queue-count">QUEUE 0</span>
+          </div>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop files here or press Enter to choose files">
+            <span class="reg tl" aria-hidden="true"></span><span class="reg tr" aria-hidden="true"></span>
+            <span class="reg bl" aria-hidden="true"></span><span class="reg br" aria-hidden="true"></span>
+            <span class="drop-icon" aria-hidden="true">↓</span>
+            <strong>Drop files or a folder here</strong>
+            <span>Nothing is uploaded — files are read locally</span>
+            <input type="file" id="file-input" multiple hidden>
+            <input type="file" id="folder-input" webkitdirectory directory multiple hidden>
+          </div>
+
+          <div class="tool-row">
+            <button type="button" class="btn" id="choose-files">Choose files</button>
+            <button type="button" class="btn" id="choose-folder">Choose folder</button>
+            <button type="button" class="btn text-btn" id="clear-files" hidden>Clear queue</button>
+          </div>
+
+          <ul id="file-list" class="file-list" aria-live="polite"></ul>
+
+          <fieldset class="settings">
+            <legend class="micro">PROCEDURE SETTINGS</legend>
+
+            <div id="opt-clean" class="options">
+              <label class="check">
+                <input type="checkbox" id="redact-pii">
+                <span>Also hide email addresses and phone numbers in text files (.txt, .csv, .html, .json)</span>
+              </label>
+            </div>
+
+            <div id="opt-readable" class="options" hidden>
+              <div class="field-row">
+                <label for="font-size">Text size</label>
+                <select id="font-size">
+                  <option value="16">16 pt — comfortable</option>
+                  <option value="20" selected>20 pt — large</option>
+                  <option value="24">24 pt — extra large</option>
+                </select>
+              </div>
+              <p class="hint">Produces a large-print PDF and an accessible HTML page. PDF uses Western Latin; HTML keeps every language.</p>
+            </div>
+
+            <div id="opt-upload" class="options" hidden>
+              <div class="field-grid">
+                <label>Format
+                  <select id="out-format">
+                    <option value="jpeg" selected>JPG</option>
+                    <option value="webp">WebP</option>
+                    <option value="png">PNG</option>
+                  </select>
+                </label>
+                <label>Target size (KB)
+                  <input type="number" id="target-kb" min="1" max="50000" placeholder="e.g. 240">
+                </label>
+                <label>Max edge (px)
+                  <input type="number" id="max-edge" min="50" max="8000" placeholder="e.g. 1600">
+                </label>
+                <label>Passport sheet
+                  <select id="passport-sheet">
+                    <option value="">None</option>
+                    <option value="uscis">USCIS 2×2 in · 4×6 sheet</option>
+                    <option value="eu">35×45 mm · 4×6 sheet</option>
+                  </select>
+                </label>
+              </div>
+              <p class="hint">JPG, PNG and WebP only. EXIF/GPS is stripped automatically.</p>
+            </div>
+          </fieldset>
+
+          <div class="action-bar">
+            <button type="submit" class="run-btn" id="start-btn" disabled>
+              <span class="run-label">Run procedure</span><span class="run-arrow" aria-hidden="true">→</span>
+            </button>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
     </form>
 
-    <!-- RESULTS -->
-    <section id="results" class="card" hidden aria-labelledby="results-title">
-      <h2 id="results-title">Results</h2>
+    <!-- PROOF LEDGER -->
+    <section id="results" class="ledger" hidden aria-labelledby="results-title">
+      <div class="ledger-head">
+        <div>
+          <span class="micro">CHAIN OF CUSTODY</span>
+          <h2 id="results-title">Proof ledger</h2>
+        </div>
+        <span class="stamp" aria-hidden="true">0 BYTES<br>SENT</span>
+      </div>
       <div id="result-banner" class="result-banner"></div>
       <ul id="result-list" class="result-list"></ul>
-      <div class="btn-row results-actions">
-        <button type="button" class="btn primary" id="download-zip">Download all as one ZIP</button>
-        <button type="button" class="btn secondary" id="download-proof">Download Proof Report (HTML)</button>
-        <button type="button" class="btn secondary" id="download-proof-json">Proof data (JSON)</button>
+      <div class="tool-row ledger-actions">
+        <button type="button" class="btn solid" id="download-zip">Download all as one ZIP</button>
+        <button type="button" class="btn" id="download-proof">Proof report (HTML)</button>
+        <button type="button" class="btn" id="download-proof-json">Proof data (JSON)</button>
       </div>
-      <p class="hint">Your files stay in this browser tab. Refresh or close the tab to erase them.</p>
+      <p class="hint">Results live only in this tab. Refresh or close it to erase everything.</p>
     </section>
 
-    <section class="card simple">
-      <h2>How to be sure nothing is uploaded</h2>
-      <p>Press <kbd>F12</kbd> → <strong>Network</strong> → <strong>All</strong>, run any job with a harmless test file, and look for upload requests — there are none. Then switch to <strong>Offline</strong> and run it again: it still works. Full instructions on the <a href="PRIVACY.html">Privacy page</a>.</p>
+    <section class="verify">
+      <div class="panel-head"><span class="micro">VERIFY THE CLAIM</span><span class="micro">30 SECONDS</span></div>
+      <p>Press <kbd>F12</kbd> → <strong>Network</strong> → <strong>All</strong>, run a procedure on a harmless test file, and confirm there is no upload. Then switch to <strong>Offline</strong> and run it again. Full walkthrough on the <a href="PRIVACY.html">Privacy page</a>.</p>
     </section>
   </main>
 
   <footer class="footer">
-    <p><strong>CleanRoom</strong> — built for ordinary people who just want their files handled safely.</p>
-    <p><a href="README.html">Guide</a> · <a href="PRIVACY.html">Privacy</a> · <a href="https://github.com/Anji-91/CleanRoom">Source on GitHub</a> · <a href="https://github.com/Anji-91/CleanRoom/archive/refs/heads/main.zip">Download offline copy (ZIP)</a></p>
-    <p>Open source (MIT). No advertising. No data collection.</p>
+    <div><strong>CLEANROOM</strong> <span class="micro">· A PRIVATE WORK BENCH FOR EVERYDAY FILES</span></div>
+    <nav aria-label="Footer navigation">
+      <a href="README.html">Guide</a>
+      <a href="PRIVACY.html">Privacy</a>
+      <a href="https://github.com/Anji-91/CleanRoom">Source</a>
+      <a href="https://github.com/Anji-91/CleanRoom/archive/refs/heads/main.zip">Offline ZIP</a>
+    </nav>
+    <span class="micro">MIT LICENSE · NO ADVERTISING · NO DATA COLLECTION</span>
   </footer>
 
   <!-- Plain scripts: no build step, no bundler, works even from a USB stick -->
