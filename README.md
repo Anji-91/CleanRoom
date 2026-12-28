@@ -11,10 +11,14 @@ CleanRoom is a small, free website that fixes everyday file problems right insid
 3. **Ready to upload** — shrinks a photo to an exact KB limit (for visa, job or government portals), converts JPG / WebP / PNG, strips EXIF automatically, or prints a 4×6 passport photo sheet (USCIS 2×2 or EU 35×45 mm).
 
 4. **Privacy checkup (read-only)** — see everything a photo, PDF or Office file reveals (GPS, author, comments, private patterns in PDF text) **without changing a single file**, then click "Clean these files now" if you want them removed.
+5. **Build one PDF packet** — put PDFs and photos in your chosen order with up/down buttons, add a cover sheet and contents checklist, and export one clean PDF. Optional exact KB limit is **fail-closed** (if it can't be met, no file is produced instead of something a portal rejects).
+6. **Readability check (read-only)** — find tiny text, low contrast, missing titles or headings and image descriptions, with a plain-language score and a one-click jump to "Make it easy to read".
 
 Every run ends with a **Proof Report** (printable stamped PDF, HTML or JSON) showing what changed and the SHA-256 fingerprint of each input and output file. You can download all results plus the report in one ZIP.
 
 Extra help: **Simple view** (bigger text, fewer choices), **English / हिन्दी / Español** interface, folder drag-and-drop, a **Cancel** button, and a friendly warning for very large batches.
+
+**Recipes** save your procedure settings as a small JSON file or `#recipe=` link you can share — no files inside, strictly validated on load. **Local history is off by default**: only if you tick "Remember results", finished files stay in this browser's IndexedDB for 24 hours so a refresh won't lose them, with a one-click **Erase all saved files** button. Nothing is uploaded in any of this.
 
 ## How to use it
 
@@ -56,9 +60,13 @@ CleanRoom/
 │   ├── zip.js          Tiny ZIP writer for downloading results
 │   ├── zipread.js      Tiny ZIP reader for Office files
 │   ├── metadata.js     Finds and removes hidden metadata
-│   └── pdf-redact.js   Verified, fail-closed PDF text redaction
+│   ├── pdf-redact.js   Verified, fail-closed PDF text redaction
+│   ├── packet.js       Ordered PDF packet builder
+│   ├── accessibility.js Readability / accessibility audit
+│   ├── recipes.js      Strict recipe validation & sharing
+│   └── history.js      Optional 24-hour local result history
 ├── js/i18n.js          English / Hindi / Spanish interface labels
-├── js/jobs/            Four jobs: clean, readable, upload, checkup
+├── js/jobs/            Six jobs: clean, readable, upload, checkup, packet, audit
 ├── lib/pdf-lib.min.js  Vendored PDF library (MIT, offline)
 ├── tests/              Automated tests (node --test tests/*.test.js)
 ├── icon.svg + PNGs     App icons

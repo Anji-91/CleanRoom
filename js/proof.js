@@ -31,7 +31,7 @@
           output: r.outputName,
           status: r.status,
           diagnostic: !!r.diagnostic,
-          sizeBefore: r.inputBytes.length,
+          sizeBefore: r.inputSize != null ? r.inputSize : r.inputBytes.length,
           sizeAfter: r.diagnostic ? null : (r.outputBytes ? r.outputBytes.length : null),
           sha256Before: r.shaBefore,
           sha256After: r.shaAfter,
@@ -44,7 +44,7 @@
     var rows = records.map(function (r) {
       var list = (r.found || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
       return '<tr><td><strong>' + esc(r.inputName) + '</strong><br>' +
-        '<small>' + Bytes.formatBytes(r.inputBytes.length) + ' → ' +
+        '<small>' + Bytes.formatBytes(r.inputSize != null ? r.inputSize : r.inputBytes.length) + ' → ' +
         (r.outputBytes ? Bytes.formatBytes(r.outputBytes.length) : 'failed') + '</small></td>' +
         '<td>' + (r.status === 'done' ? '<span class="ok">Done</span>' : '<span class="bad">Needs attention</span>') +
         '<br><small>' + esc(r.note || '') + '</small></td>' +

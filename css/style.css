@@ -253,12 +253,32 @@ a:hover { color: var(--blue); }
 .field-row label { margin: 0; }
 .field-row select { max-width: 16rem; }
 .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; }
-select, input[type="number"] {
+select, input[type="number"], input[type="text"] {
   width: 100%; min-height: 40px; padding: .45rem .6rem; font: inherit; font-size: .92rem;
   color: var(--ink); background: var(--surface);
   border: 1px solid var(--line); border-radius: 0;
 }
 select:focus, input:focus { border-color: var(--blue); }
+.packet-order { margin-top: .8rem; border-top: 1px solid var(--line-soft); }
+.packet-order li {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .4rem 0; border-bottom: 1px solid var(--line-soft); font-size: .9rem;
+}
+.packet-order .idx { font-family: var(--mono); font-size: .78rem; color: var(--blue); margin-right: .5rem; }
+.packet-order .name { flex: 1; word-break: break-word; }
+.packet-order .move { display: flex; gap: .25rem; }
+.packet-order .move button {
+  min-width: 30px; min-height: 30px; cursor: pointer;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  font: inherit; font-size: .85rem;
+}
+.packet-order .move button:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+.packet-order .move button:disabled { opacity: .35; cursor: not-allowed; }
+
+.extras { margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--line); }
+.extras-body { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 1rem 1.25rem 1.2rem; }
+.extra-group .hint { margin-top: .4rem; font-size: .82rem; }
+@media (max-width: 720px) { .extras-body { grid-template-columns: 1fr; gap: 1.2rem; } }
 .hint { font-size: .85rem; color: var(--muted); margin: .65rem 0 0; }
 .status { font-family: var(--mono); font-size: .82rem; color: var(--blue); margin: .6rem 0 0; min-height: 1.2em; }
 .redact-fields { margin-top: .8rem; padding: .75rem .9rem; background: var(--well); border-left: 2px solid var(--blue); }

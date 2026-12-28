@@ -18,7 +18,7 @@
     <a class="lockup" href="./" aria-label="CleanRoom home">
       <span class="mark" aria-hidden="true"><span></span></span>
       <span class="wordmark">CLEANROOM</span>
-      <span class="spec">LOCAL BENCH · V1.1</span>
+      <span class="spec">LOCAL BENCH · V2</span>
     </a>
     <nav aria-label="Main navigation">
       <a href="README.html" data-i18n="nav.guide">Guide</a>
@@ -93,6 +93,24 @@
               <span class="proc-body">
                 <strong data-i18n="proc.checkup">Privacy checkup</strong>
                 <span data-i18n="proc.checkup.d">See what your files reveal before sharing them. Read-only — nothing is changed.</span>
+              </span>
+              <span class="proc-dot" aria-hidden="true"></span>
+            </label>
+            <label class="proc">
+              <input type="radio" name="job" value="packet">
+              <span class="proc-code">CR—05</span>
+              <span class="proc-body">
+                <strong data-i18n="proc.packet">Build one PDF packet</strong>
+                <span data-i18n="proc.packet.d">Put PDFs and photos in your order, add a cover sheet + checklist, export one PDF.</span>
+              </span>
+              <span class="proc-dot" aria-hidden="true"></span>
+            </label>
+            <label class="proc">
+              <input type="radio" name="job" value="audit">
+              <span class="proc-code">CR—06</span>
+              <span class="proc-body">
+                <strong data-i18n="proc.audit">Readability check</strong>
+                <span data-i18n="proc.audit.d">Find tiny text, low contrast and missing headings. Read-only — nothing is changed.</span>
               </span>
               <span class="proc-dot" aria-hidden="true"></span>
             </label>
@@ -197,6 +215,33 @@
             <div id="opt-checkup" class="options" hidden>
               <p class="hint">Read-only check. Nothing is changed and no files are created. After seeing the findings, switch to <strong>Clean before sharing</strong> to remove them.</p>
             </div>
+
+            <div id="opt-packet" class="options" hidden>
+              <div class="field-grid">
+                <label>Packet title
+                  <input type="text" id="packet-title" maxlength="120" placeholder="e.g. Visa application">
+                </label>
+                <label>For (optional)
+                  <input type="text" id="packet-recipient" maxlength="120" placeholder="e.g. Consulate">
+                </label>
+                <label>Paper
+                  <select id="packet-paper"><option value="a4" selected>A4</option><option value="letter">US Letter</option></select>
+                </label>
+                <label>Maximum KB (optional)
+                  <input type="number" id="packet-maxkb" min="1" max="50000" placeholder="e.g. 2000">
+                </label>
+              </div>
+              <label class="check" style="margin-top:.7rem">
+                <input type="checkbox" id="packet-cover" checked>
+                <span>Include cover sheet with contents checklist</span>
+              </label>
+              <p class="hint advanced">PDFs, JPG and PNG (WebP converted locally). Drag with the arrows to set order. If the KB limit cannot be met, no file is produced.</p>
+              <div id="packet-order" class="packet-order" aria-label="Packet file order"></div>
+            </div>
+
+            <div id="opt-audit" class="options" hidden>
+              <p class="hint">Read-only check for tiny text, low contrast, missing headings and image descriptions. Nothing is changed. After seeing the results, use <strong>Make it easy to read</strong> to create a large-print copy.</p>
+            </div>
           </fieldset>
 
           <div class="action-bar">
@@ -211,6 +256,36 @@
         </section>
       </div>
     </form>
+
+    <!-- RECIPES & OPTIONAL LOCAL HISTORY -->
+    <section class="extras" aria-label="Recipes and optional local history">
+      <div class="panel-head">
+        <span class="micro" data-i18n="extra.head">RECIPES &amp; LOCAL HISTORY</span>
+        <span class="micro" data-i18n="extra.noserver">NO ACCOUNT · NO SERVER</span>
+      </div>
+      <div class="extras-body">
+        <div class="extra-group">
+          <span class="micro" data-i18n="extra.recipes">SHARE A SETUP</span>
+          <div class="tool-row" style="margin:0">
+            <button type="button" class="btn" id="save-recipe">Save recipe</button>
+            <button type="button" class="btn" id="load-recipe">Load recipe</button>
+            <input type="file" id="recipe-input" accept=".json,application/json" hidden>
+          </div>
+          <p class="hint">A small JSON file or link with your procedure settings — no files inside.</p>
+        </div>
+        <div class="extra-group">
+          <span class="micro" data-i18n="extra.history">REMEMBER RESULTS (OPTIONAL, OFF BY DEFAULT)</span>
+          <label class="check" style="margin:.35rem 0">
+            <input type="checkbox" id="remember-results">
+            <span>Keep finished files in this browser for 24 hours so a refresh won't lose them</span>
+          </label>
+          <div class="tool-row" style="margin:0">
+            <button type="button" class="btn" id="restore-history">Restore last batch</button>
+            <button type="button" class="btn text-btn" id="erase-history">Erase all saved files</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- PROOF LEDGER -->
     <section id="results" class="ledger" hidden aria-labelledby="results-title">
@@ -229,6 +304,7 @@
         <button type="button" class="btn" id="download-proof">Proof report (HTML)</button>
         <button type="button" class="btn" id="download-proof-json">Proof data (JSON)</button>
         <button type="button" class="btn" id="clean-now" hidden>Clean these files now →</button>
+        <button type="button" class="btn" id="readable-now" hidden>Make it easy to read now →</button>
       </div>
       <p class="hint">Results live only in this tab. Refresh or close it to erase everything.</p>
     </section>
@@ -258,12 +334,18 @@
   <script src="js/core/zipread.js"></script>
   <script src="js/core/metadata.js"></script>
   <script src="js/core/pdf-redact.js"></script>
+  <script src="js/core/packet.js"></script>
+  <script src="js/core/accessibility.js"></script>
+  <script src="js/core/recipes.js"></script>
+  <script src="js/core/history.js"></script>
   <script src="js/proof.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/jobs/clean.js"></script>
   <script src="js/jobs/upload.js"></script>
   <script src="js/jobs/readable.js"></script>
   <script src="js/jobs/checkup.js"></script>
+  <script src="js/jobs/packet.js"></script>
+  <script src="js/jobs/audit.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
