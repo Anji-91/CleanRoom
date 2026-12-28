@@ -156,7 +156,8 @@
         fields.forEach(function (pair) {
           var value;
           try { value = doc[pair[0]](); } catch (e) { value = null; }
-          if (value) found.push(pair[1] + ': "' + String(value).slice(0, 80) + '"');
+          // Report the field name only, never echo private values into the proof slip.
+          if (value) found.push(pair[1] + ' (cleared)');
           try { doc[pair[0].replace('get', 'set')](''); } catch (e) { /* optional field */ }
         });
 

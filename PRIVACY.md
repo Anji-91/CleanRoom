@@ -25,7 +25,9 @@
 
 ## Honest note on the Proof Report
 
-The report shows the SHA-256 fingerprint of every input and output, plus a plain-language list of the metadata fields or changes CleanRoom found. It is a helpful audit trail, **not** a legal certificate. For high-risk legal, medical or regulatory documents, verify with a second tool before sharing.
+The report shows the SHA-256 fingerprint of every input and output, plus a plain-language list of the metadata fields or changes CleanRoom found. For privacy, **cleaned-file reports list field names only — never your private values**. A *Privacy checkup* report is read-only and may show matched samples so you can see what was hidden; keep that report private too. The slip is a helpful audit trail, **not** a legal certificate. For high-risk legal, medical or regulatory documents, always open the cleaned file to check it visually before sharing.
+
+**Fail-closed redaction:** if CleanRoom cannot decode a PDF's text completely or cannot prove that every target word is gone from the finished file, it produces **no file** and tells you why. It never ships a guessed redaction.
 
 ## Licenses of bundled code
 

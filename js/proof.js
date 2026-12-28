@@ -16,10 +16,12 @@
     var now = new Date().toISOString();
     var removedCount = 0;
     records.forEach(function (r) { removedCount += (r.found || []).length; });
+    var diagnostic = records.length > 0 && records.every(function (r) { return r.diagnostic; });
     var summary = {
       app: 'CleanRoom',
       job: jobLabel,
       createdAt: now,
+      diagnostic: diagnostic,
       filesProcessed: records.length,
       itemsFoundOrChanged: removedCount,
       bytesUploaded: 0,
@@ -28,8 +30,9 @@
           input: r.inputName,
           output: r.outputName,
           status: r.status,
+          diagnostic: !!r.diagnostic,
           sizeBefore: r.inputBytes.length,
-          sizeAfter: r.outputBytes ? r.outputBytes.length : null,
+          sizeAfter: r.diagnostic ? null : (r.outputBytes ? r.outputBytes.length : null),
           sha256Before: r.shaBefore,
           sha256After: r.shaAfter,
           changes: r.found || [],
@@ -64,7 +67,9 @@
       '</style></head>\n<body>\n<h1>CleanRoom — Proof Report</h1>\n' +
       '<p>' + esc(jobLabel) + ' · ' + esc(now) + '</p>\n' +
       '<p class="lead"><strong>0 bytes uploaded.</strong> Every file was processed inside your browser tab. ' +
-      records.length + ' file(s) handled, ' + removedCount + ' metadata item(s) or change(s) recorded.</p>\n' +
+      records.length + ' file(s) handled, ' + removedCount +
+      (diagnostic ? ' finding(s). Diagnostic only — no files were changed.' : ' metadata item(s) or change(s) recorded.') +
+      '</p>\n' +
       '<table><thead><tr><th>File</th><th>Result</th><th>What was found / changed</th>' +
       '<th>SHA-256 before / after</th></tr></thead><tbody>' + rows + '</tbody></table>\n' +
       '<footer><strong>How to check this yourself:</strong> open Chrome/Edge DevTools (F12) → ' +
@@ -78,7 +83,87 @@
     };
   }
 
-  var api = { build: build };
+  function pdfSafe(s) {
+    return String(s == null ? '' : s).replace(/[^\x20-\x7e]/g, '?');
+  }
+
+  /* Stamped, printable proof slip (PDF) — generated locally with pdf-lib. */
+  async function makePdf(summary) {
+    var PDFLib = root.PDFLib;
+    if (!PDFLib) throw new Error('PDF engine is not loaded.');
+    var doc = await PDFLib.PDFDocument.create({
+      producer: 'CleanRoom (offline)', creator: 'CleanRoom'
+    });
+    doc.setTitle('CleanRoom Proof Slip');
+    doc.setSubject(summary.diagnostic ? 'Privacy checkup — read-only' : 'Zero-upload processing proof');
+    var font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+    var bold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    var mono = await doc.embedFont(PDFLib.StandardFonts.Courier);
+    var W = 595.28, H = 841.89, M = 48;
+    var page = doc.addPage([W, H]);
+    var y = H - M;
+    var red = PDFLib.rgb(0.71, 0.21, 0.16);
+    var ink = PDFLib.rgb(0.08, 0.15, 0.18);
+    var blue = PDFLib.rgb(0.09, 0.35, 0.59);
+
+    function draw(text, x, yy, size, f, color) {
+      if (y < M + 30) { page = doc.addPage([W, H]); y = H - M; }
+      page.drawText(pdfSafe(text), { x: x, y: yy, size: size, font: f || font, color: color || ink });
+    }
+    function line(yy) {
+      page.drawLine({ start: { x: M, y: yy }, end: { x: W - M, y: yy }, thickness: 0.7, color: PDFLib.rgb(0.72, 0.79, 0.83) });
+    }
+
+    page.drawRectangle({ x: 0, y: H - 5, width: W, height: 5, color: blue });
+    draw('CLEANROOM  /  PROOF SLIP', M, y, 18, bold, blue); y -= 22;
+    draw(pdfSafe(summary.job) + '  ·  ' + pdfSafe(summary.createdAt), M, y, 9, mono); y -= 14;
+    line(y); y -= 20;
+
+    // Crimson ink stamp (rotated)
+    page.drawRectangle({
+      x: W - M - 120, y: y - 34, width: 108, height: 46,
+      borderColor: red, borderWidth: 2, rotate: PDFLib.degrees(-6)
+    });
+    page.drawText('0 BYTES SENT', {
+      x: W - M - 110, y: y - 15, size: 10, font: bold, color: red,
+      rotate: PDFLib.degrees(-6)
+    });
+
+    draw('Files processed: ' + summary.filesProcessed, M, y, 11, bold); y -= 16;
+    draw('Findings / changes: ' + summary.itemsFoundOrChanged +
+      (summary.diagnostic ? ' (diagnostic only — no files changed)' : ''), M, y, 11); y -= 16;
+    draw('Uploaded to any server: 0 bytes', M, y, 11, bold, blue); y -= 18;
+    line(y); y -= 18;
+
+    summary.files.forEach(function (f, idx) {
+      draw(String(idx + 1) + '. ' + f.input, M, y, 10, bold); y -= 14;
+      draw('Status: ' + f.status + '  ·  ' + f.sizeBefore + ' B' +
+        (f.diagnostic === false && f.sizeAfter != null ? ' -> ' + f.sizeAfter + ' B' : ''), M + 12, y, 8.5, mono); y -= 13;
+      (f.changes || []).slice(0, 6).forEach(function (c) {
+        draw('- ' + c, M + 12, y, 8.5); y -= 12;
+      });
+      draw('SHA-256 before: ' + f.sha256Before, M + 12, y, 7.5, mono); y -= 11;
+      if (f.sha256After) { draw('SHA-256 after : ' + f.sha256After, M + 12, y, 7.5, mono); y -= 11; }
+      line(y); y -= 14;
+    });
+
+    if (y < M + 90) { page = doc.addPage([W, H]); y = H - M; }
+    draw('HOW TO VERIFY', M, y, 10, bold, blue); y -= 15;
+    draw('Open DevTools (F12) -> Network -> All, run a procedure on a', M, y, 9); y -= 13;
+    draw('harmless test file, and check that no upload request appears.', M, y, 9); y -= 13;
+    draw('Then switch to Offline mode and run again — it still works.', M, y, 9); y -= 18;
+    draw('This slip is an audit trail, not a legal certificate.', M, y, 8.5, mono);
+
+    var pages = doc.getPages();
+    pages.forEach(function (p, i) {
+      p.drawText('Page ' + (i + 1) + ' of ' + pages.length, {
+        x: M, y: 24, size: 8, font: mono, color: PDFLib.rgb(0.4, 0.45, 0.48)
+      });
+    });
+    return Bytes.toBytes(await doc.save({ updateMetadata: false }));
+  }
+
+  var api = { build: build, makePdf: makePdf };
   ns.Proof = api;
   root.CleanRoom = ns;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

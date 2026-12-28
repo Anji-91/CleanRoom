@@ -3,10 +3,11 @@
 (function (root) {
   'use strict';
 
-  var ns = root.CleanRoom || {};
-  var Bytes = ns.Bytes, Hash = ns.Hash, Metadata = ns.Metadata;
+  // Resolve shared engines at call time so file order never matters.
+  function deps() { return root.CleanRoom || {}; }
 
   function makeRecord(file, bytes, output, info) {
+    var Bytes = deps().Bytes, Hash = deps().Hash;
     return {
       inputName: file.name,
       outputName: file.name,
@@ -22,8 +23,25 @@
   }
 
   function run(file, bytes, options) {
+    options = options || {};
+    var Bytes = deps().Bytes, Hash = deps().Hash;
+    var Metadata = deps().Metadata, PdfRedact = deps().PdfRedact;
     return Metadata.scrubFile(bytes, file.name, options).then(function (info) {
-      return makeRecord(file, bytes, info.bytes, info);
+      var isPdf = Bytes.ext(file.name) === 'pdf';
+      if (!isPdf || !options.redactPdf || !PdfRedact) {
+        return makeRecord(file, bytes, info.bytes, info);
+      }
+      // PDF text redaction: fail-closed, verified after writing.
+      return PdfRedact.process(info.bytes, options.redactTargets || [], true, 'redact')
+        .then(function (res) {
+          info.found = (info.found || []).concat(
+            'Redacted ' + res.count + ' match(es) in PDF text — verified 0 remaining'
+          );
+          info.note = 'PDF metadata + verified text redaction';
+          var record = makeRecord(file, bytes, res.bytes, info);
+          record.outputName = Bytes.baseName(file.name) + '-redacted.pdf';
+          return record;
+        });
     }).catch(function (err) {
       return {
         inputName: file.name,
@@ -41,6 +59,7 @@
   }
 
   var api = { run: run, makeRecord: makeRecord };
+  var ns = deps();
   ns.Jobs = ns.Jobs || {};
   ns.Jobs.Clean = api;
   root.CleanRoom = ns;

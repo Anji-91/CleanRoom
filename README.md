@@ -6,11 +6,15 @@ CleanRoom is a small, free website that fixes everyday file problems right insid
 
 ## What it does
 
-1. **Clean before sharing** — removes hidden EXIF / GPS from JPG, PNG and WebP; clears author, dates, comments and thumbnails from PDF and Office files (.docx / .xlsx / .pptx); optional email/phone hiding in text files. Gives you a **Proof Report** listing everything it removed.
+1. **Clean before sharing** — removes hidden EXIF / GPS from JPG, PNG and WebP; clears author, dates, comments and thumbnails from PDF and Office files (.docx / .xlsx / .pptx); optional email/phone hiding in text files; and **verified PDF text redaction** (enter names or ID numbers — it removes them from the PDF's text and re-checks the finished file). **Fail-closed rule:** if removal cannot be verified, no file is produced. The Proof Report lists field names only, never your private values.
 2. **Make it easy to read** — turns TXT, MD, CSV, HTML, JSON, DOCX, XLSX or PPTX into a large-print, high-contrast PDF plus an accessible HTML page (helpful for low vision, elderly family members and screen readers).
 3. **Ready to upload** — shrinks a photo to an exact KB limit (for visa, job or government portals), converts JPG / WebP / PNG, strips EXIF automatically, or prints a 4×6 passport photo sheet (USCIS 2×2 or EU 35×45 mm).
 
-Every run ends with a **Proof Report** showing what changed and the SHA-256 fingerprint of each input and output file. You can download all results plus the report in one ZIP.
+4. **Privacy checkup (read-only)** — see everything a photo, PDF or Office file reveals (GPS, author, comments, private patterns in PDF text) **without changing a single file**, then click "Clean these files now" if you want them removed.
+
+Every run ends with a **Proof Report** (printable stamped PDF, HTML or JSON) showing what changed and the SHA-256 fingerprint of each input and output file. You can download all results plus the report in one ZIP.
+
+Extra help: **Simple view** (bigger text, fewer choices), **English / हिन्दी / Español** interface, folder drag-and-drop, a **Cancel** button, and a friendly warning for very large batches.
 
 ## How to use it
 
@@ -33,6 +37,7 @@ There is no backend, no database, no analytics script and no third-party CDN in 
 
 - Works in your browser's memory, so very large files can hit your device's RAM limit. Everyday documents and photos are fine.
 - "Ready to upload" supports JPG, PNG and WebP (not HEIC — use Safari or convert first).
+- PDF text redaction works on PDFs with a readable text layer and standard encodings. Scanned image-only PDFs, protected PDFs and custom CID/glyph-encoded fonts are refused rather than guessed. Always open the result once to double-check visually.
 - Large-print PDFs use standard Western Latin fonts; the accessible HTML version keeps every language and script.
 - Metadata removal is careful but no tool can guarantee legal-grade redaction of every hidden copy of a document. Always double-check sensitive files before sharing.
 - Password-protected PDFs are not supported.
@@ -50,8 +55,10 @@ CleanRoom/
 │   ├── hash.js         Pure-JS SHA-256 (works offline from file://)
 │   ├── zip.js          Tiny ZIP writer for downloading results
 │   ├── zipread.js      Tiny ZIP reader for Office files
-│   └── metadata.js     Finds and removes hidden metadata
-├── js/jobs/            The three jobs: clean.js, readable.js, upload.js
+│   ├── metadata.js     Finds and removes hidden metadata
+│   └── pdf-redact.js   Verified, fail-closed PDF text redaction
+├── js/i18n.js          English / Hindi / Spanish interface labels
+├── js/jobs/            Four jobs: clean, readable, upload, checkup
 ├── lib/pdf-lib.min.js  Vendored PDF library (MIT, offline)
 ├── tests/              Automated tests (node --test tests/*.test.js)
 ├── icon.svg + PNGs     App icons

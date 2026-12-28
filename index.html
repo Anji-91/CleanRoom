@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#16232b">
-  <meta name="description" content="CleanRoom: a private processing bench for your files. Remove hidden metadata, make documents readable, prepare uploads. Nothing leaves your device.">
+  <meta name="description" content="CleanRoom: a private processing bench for your files. Remove hidden metadata, verify PDF redaction, make documents readable, prepare uploads. Nothing leaves your device.">
   <title>CleanRoom — Nothing leaves this room</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -18,25 +18,33 @@
     <a class="lockup" href="./" aria-label="CleanRoom home">
       <span class="mark" aria-hidden="true"><span></span></span>
       <span class="wordmark">CLEANROOM</span>
-      <span class="spec">LOCAL BENCH · V1</span>
+      <span class="spec">LOCAL BENCH · V1.1</span>
     </a>
     <nav aria-label="Main navigation">
-      <a href="README.html">Guide</a>
-      <a href="PRIVACY.html">Privacy</a>
-      <a href="https://github.com/Anji-91/CleanRoom">Source</a>
+      <a href="README.html" data-i18n="nav.guide">Guide</a>
+      <a href="PRIVACY.html" data-i18n="nav.privacy">Privacy</a>
+      <a href="https://github.com/Anji-91/CleanRoom" data-i18n="nav.source">Source</a>
+      <label class="lang-pick"><span class="micro">LANG</span>
+        <select id="language" aria-label="Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="es">Español</option>
+        </select>
+      </label>
+      <button type="button" class="simple-toggle" id="simple-toggle" aria-pressed="false" data-i18n="simple">Simple view</button>
     </nav>
   </header>
 
   <main id="main">
     <section class="thesis">
       <div class="thesis-main">
-        <h1>Nothing leaves <em>this room.</em></h1>
-        <p>Pick a procedure. Drop your files. Get clean copies and a signed proof slip — all inside this browser tab.</p>
+        <h1><span data-i18n="thesis.h1a">Nothing leaves</span> <em data-i18n="thesis.h1b">this room.</em></h1>
+        <p data-i18n="thesis.p">Pick a procedure. Drop your files. Get clean copies and a signed proof slip — all inside this browser tab.</p>
       </div>
       <div class="thesis-side" aria-hidden="true">
-        <span class="micro">NO SERVER · NO ACCOUNT · NO ADS</span>
-        <span class="micro">OFFLINE AFTER FIRST LOAD</span>
-        <span class="micro">OPEN SOURCE · MIT</span>
+        <span class="micro" data-i18n="meta.noserver">NO SERVER · NO ACCOUNT · NO ADS</span>
+        <span class="micro" data-i18n="meta.offline">OFFLINE AFTER FIRST LOAD</span>
+        <span class="micro" data-i18n="meta.opensource">OPEN SOURCE · MIT</span>
       </div>
     </section>
 
@@ -47,8 +55,8 @@
         <!-- PROCEDURE INDEX -->
         <aside class="index-panel" aria-label="Choose a procedure">
           <div class="panel-head">
-            <span class="micro">PROCEDURE INDEX</span>
-            <span class="micro">SELECT ONE</span>
+            <span class="micro" data-i18n="head.index">PROCEDURE INDEX</span>
+            <span class="micro" data-i18n="head.select">SELECT ONE</span>
           </div>
 
           <div class="procedures" role="radiogroup" aria-label="Choose a procedure">
@@ -56,8 +64,8 @@
               <input type="radio" name="job" value="clean" checked>
               <span class="proc-code">CR—01</span>
               <span class="proc-body">
-                <strong>Clean before sharing</strong>
-                <span>Strip camera, GPS, author and comment data from photos, PDFs and Office files.</span>
+                <strong data-i18n="proc.clean">Clean before sharing</strong>
+                <span data-i18n="proc.clean.d">Strip camera, GPS, author and comment data from photos, PDFs and Office files.</span>
               </span>
               <span class="proc-dot" aria-hidden="true"></span>
             </label>
@@ -65,8 +73,8 @@
               <input type="radio" name="job" value="readable">
               <span class="proc-code">CR—02</span>
               <span class="proc-body">
-                <strong>Make it easy to read</strong>
-                <span>Large-print PDF and accessible page for low vision, family or screen readers.</span>
+                <strong data-i18n="proc.readable">Make it easy to read</strong>
+                <span data-i18n="proc.readable.d">Large-print PDF and accessible page for low vision, family or screen readers.</span>
               </span>
               <span class="proc-dot" aria-hidden="true"></span>
             </label>
@@ -74,31 +82,40 @@
               <input type="radio" name="job" value="upload">
               <span class="proc-code">CR—03</span>
               <span class="proc-body">
-                <strong>Ready to upload</strong>
-                <span>Hit an exact KB limit, convert a photo, or print a 4×6 passport sheet.</span>
+                <strong data-i18n="proc.upload">Ready to upload</strong>
+                <span data-i18n="proc.upload.d">Hit an exact KB limit, convert a photo, or print a 4×6 passport sheet.</span>
+              </span>
+              <span class="proc-dot" aria-hidden="true"></span>
+            </label>
+            <label class="proc">
+              <input type="radio" name="job" value="checkup">
+              <span class="proc-code">CR—04</span>
+              <span class="proc-body">
+                <strong data-i18n="proc.checkup">Privacy checkup</strong>
+                <span data-i18n="proc.checkup.d">See what your files reveal before sharing them. Read-only — nothing is changed.</span>
               </span>
               <span class="proc-dot" aria-hidden="true"></span>
             </label>
           </div>
 
-          <!-- SIGNATURE ELEMENT: the upload meter that never moves -->
+          <!-- Signature instrument: outbound data meter that never moves -->
           <div class="meter" id="meter" role="status" aria-live="polite">
             <div class="meter-top">
-              <span class="micro">OUTBOUND DATA</span>
-              <span class="meter-value">0 B SENT</span>
+              <span class="micro" data-i18n="meter.label">OUTBOUND DATA</span>
+              <span class="meter-value" data-i18n="meter.value">0 B SENT</span>
             </div>
             <div class="ticks" aria-hidden="true">
               <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
               <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
-            <p class="meter-note" id="meter-note">Processing happens on your device.</p>
+            <p class="meter-note" id="meter-note" data-i18n="meter.note">Processing happens on your device.</p>
           </div>
         </aside>
 
         <!-- WORK SURFACE -->
         <section class="surface" aria-label="Work surface">
           <div class="panel-head">
-            <span class="micro">WORK SURFACE</span>
+            <span class="micro" data-i18n="head.surface">WORK SURFACE</span>
             <span class="micro" id="queue-count">QUEUE 0</span>
           </div>
 
@@ -106,33 +123,42 @@
             <span class="reg tl" aria-hidden="true"></span><span class="reg tr" aria-hidden="true"></span>
             <span class="reg bl" aria-hidden="true"></span><span class="reg br" aria-hidden="true"></span>
             <span class="drop-icon" aria-hidden="true">↓</span>
-            <strong>Drop files or a folder here</strong>
-            <span>Nothing is uploaded — files are read locally</span>
+            <strong data-i18n="drop.title">Drop files or a folder here</strong>
+            <span data-i18n="drop.sub">Nothing is uploaded — files are read locally</span>
             <input type="file" id="file-input" multiple hidden>
             <input type="file" id="folder-input" webkitdirectory directory multiple hidden>
           </div>
 
           <div class="tool-row">
-            <button type="button" class="btn" id="choose-files">Choose files</button>
-            <button type="button" class="btn" id="choose-folder">Choose folder</button>
-            <button type="button" class="btn text-btn" id="clear-files" hidden>Clear queue</button>
+            <button type="button" class="btn" id="choose-files" data-i18n="btn.files">Choose files</button>
+            <button type="button" class="btn" id="choose-folder" data-i18n="btn.folder">Choose folder</button>
+            <button type="button" class="btn text-btn" id="clear-files" hidden data-i18n="btn.clear">Clear queue</button>
           </div>
 
           <ul id="file-list" class="file-list" aria-live="polite"></ul>
 
-          <fieldset class="settings">
-            <legend class="micro">PROCEDURE SETTINGS</legend>
+          <fieldset class="settings" id="settings-block">
+            <legend class="micro" data-i18n="settings">PROCEDURE SETTINGS</legend>
 
             <div id="opt-clean" class="options">
               <label class="check">
                 <input type="checkbox" id="redact-pii">
-                <span>Also hide email addresses and phone numbers in text files (.txt, .csv, .html, .json)</span>
+                <span data-i18n="opt.pii">Also hide email addresses and phone numbers in text files (.txt, .csv, .html, .json)</span>
               </label>
+              <label class="check advanced">
+                <input type="checkbox" id="redact-pdf">
+                <span data-i18n="opt.redact">Remove specific words or numbers from PDF text (verified)</span>
+              </label>
+              <div id="redact-fields" class="redact-fields" hidden>
+                <label for="redact-words" class="micro">WORDS TO REMOVE FROM PDFs</label>
+                <textarea id="redact-words" rows="3" data-i18n-ph="opt.redact.ph" placeholder="e.g. Jane Doe"></textarea>
+                <p class="hint" data-i18n="opt.redact.help">One word or phrase per line. We also remove emails, phone numbers and 12-digit IDs. If we cannot verify removal, no file is produced.</p>
+              </div>
             </div>
 
             <div id="opt-readable" class="options" hidden>
               <div class="field-row">
-                <label for="font-size">Text size</label>
+                <label for="font-size" data-i18n="opt.fontsize">Text size</label>
                 <select id="font-size">
                   <option value="16">16 pt — comfortable</option>
                   <option value="20" selected>20 pt — large</option>
@@ -167,12 +193,19 @@
               </div>
               <p class="hint">JPG, PNG and WebP only. EXIF/GPS is stripped automatically.</p>
             </div>
+
+            <div id="opt-checkup" class="options" hidden>
+              <p class="hint">Read-only check. Nothing is changed and no files are created. After seeing the findings, switch to <strong>Clean before sharing</strong> to remove them.</p>
+            </div>
           </fieldset>
 
           <div class="action-bar">
-            <button type="submit" class="run-btn" id="start-btn" disabled>
-              <span class="run-label">Run procedure</span><span class="run-arrow" aria-hidden="true">→</span>
-            </button>
+            <div class="action-row">
+              <button type="submit" class="run-btn" id="start-btn" disabled>
+                <span class="run-label" data-i18n="run">Run procedure</span><span class="run-arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn cancel-btn" id="cancel-btn" hidden data-i18n="cancel">Cancel</button>
+            </div>
             <p id="status" class="status" role="status" aria-live="polite"></p>
           </div>
         </section>
@@ -186,30 +219,32 @@
           <span class="micro">CHAIN OF CUSTODY</span>
           <h2 id="results-title">Proof ledger</h2>
         </div>
-        <span class="stamp" aria-hidden="true">0 BYTES<br>SENT</span>
+        <span class="stamp" id="result-stamp" aria-hidden="true">0 BYTES<br>SENT</span>
       </div>
       <div id="result-banner" class="result-banner"></div>
       <ul id="result-list" class="result-list"></ul>
       <div class="tool-row ledger-actions">
-        <button type="button" class="btn solid" id="download-zip">Download all as one ZIP</button>
+        <button type="button" class="btn solid" id="download-zip" hidden>Download all as one ZIP</button>
+        <button type="button" class="btn" id="download-proof-pdf">Proof slip (PDF)</button>
         <button type="button" class="btn" id="download-proof">Proof report (HTML)</button>
         <button type="button" class="btn" id="download-proof-json">Proof data (JSON)</button>
+        <button type="button" class="btn" id="clean-now" hidden>Clean these files now →</button>
       </div>
       <p class="hint">Results live only in this tab. Refresh or close it to erase everything.</p>
     </section>
 
     <section class="verify">
-      <div class="panel-head"><span class="micro">VERIFY THE CLAIM</span><span class="micro">30 SECONDS</span></div>
+      <div class="panel-head"><span class="micro" data-i18n="head.verify">VERIFY THE CLAIM</span><span class="micro" data-i18n="head.thirty">30 SECONDS</span></div>
       <p>Press <kbd>F12</kbd> → <strong>Network</strong> → <strong>All</strong>, run a procedure on a harmless test file, and confirm there is no upload. Then switch to <strong>Offline</strong> and run it again. Full walkthrough on the <a href="PRIVACY.html">Privacy page</a>.</p>
     </section>
   </main>
 
   <footer class="footer">
-    <div><strong>CLEANROOM</strong> <span class="micro">· A PRIVATE WORK BENCH FOR EVERYDAY FILES</span></div>
+    <div><strong>CLEANROOM</strong> <span class="micro" data-i18n="footer.tag">· A PRIVATE WORK BENCH FOR EVERYDAY FILES</span></div>
     <nav aria-label="Footer navigation">
-      <a href="README.html">Guide</a>
-      <a href="PRIVACY.html">Privacy</a>
-      <a href="https://github.com/Anji-91/CleanRoom">Source</a>
+      <a href="README.html" data-i18n="nav.guide">Guide</a>
+      <a href="PRIVACY.html" data-i18n="nav.privacy">Privacy</a>
+      <a href="https://github.com/Anji-91/CleanRoom" data-i18n="nav.source">Source</a>
       <a href="https://github.com/Anji-91/CleanRoom/archive/refs/heads/main.zip">Offline ZIP</a>
     </nav>
     <span class="micro">MIT LICENSE · NO ADVERTISING · NO DATA COLLECTION</span>
@@ -222,10 +257,13 @@
   <script src="js/core/zip.js"></script>
   <script src="js/core/zipread.js"></script>
   <script src="js/core/metadata.js"></script>
+  <script src="js/core/pdf-redact.js"></script>
   <script src="js/proof.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/jobs/clean.js"></script>
   <script src="js/jobs/upload.js"></script>
   <script src="js/jobs/readable.js"></script>
+  <script src="js/jobs/checkup.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

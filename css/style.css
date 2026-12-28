@@ -101,6 +101,17 @@ a:hover { color: var(--blue); }
 .masthead nav { display: flex; gap: 1.35rem; font-size: .9rem; }
 .masthead nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .masthead nav a:hover { color: var(--blue); text-decoration: underline; }
+.lang-pick { display: flex; align-items: center; gap: .4rem; }
+.lang-pick select {
+  min-height: 32px; padding: .2rem .4rem; font-size: .85rem;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.simple-toggle {
+  font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer;
+  padding: .35rem .65rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line);
+}
+.simple-toggle:hover, .simple-toggle[aria-pressed="true"] { border-color: var(--blue); color: var(--blue); }
 
 /* ── Thesis ───────────────────────────────────────────────────── */
 .thesis {
@@ -250,10 +261,20 @@ select, input[type="number"] {
 select:focus, input:focus { border-color: var(--blue); }
 .hint { font-size: .85rem; color: var(--muted); margin: .65rem 0 0; }
 .status { font-family: var(--mono); font-size: .82rem; color: var(--blue); margin: .6rem 0 0; min-height: 1.2em; }
+.redact-fields { margin-top: .8rem; padding: .75rem .9rem; background: var(--well); border-left: 2px solid var(--blue); }
+.redact-fields label { margin-bottom: .4rem; }
+textarea {
+  width: 100%; font: inherit; font-size: .92rem; padding: .5rem .6rem;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); resize: vertical;
+}
+textarea:focus { border-color: var(--blue); }
 
+.action-row { display: flex; gap: .6rem; align-items: stretch; }
+.cancel-btn { flex: 0 0 auto; color: var(--stamp); border-color: var(--stamp); }
+.cancel-btn:hover { background: transparent; border-color: var(--stamp); }
 .action-bar { margin: 1.15rem 1.5rem 0; }
 .run-btn {
-  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  flex: 1 1 auto; width: 100%; display: flex; align-items: center; justify-content: space-between;
   padding: .9rem 1.15rem; cursor: pointer;
   font-family: var(--display); font-size: 1.05rem; font-weight: 700;
   letter-spacing: .12em; text-transform: uppercase;
@@ -320,6 +341,15 @@ select:focus, input:focus { border-color: var(--blue); }
 .footer nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .88rem; }
 .footer nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .footer nav a:hover { color: var(--blue); text-decoration: underline; }
+
+/* ── Simple view (for anyone who wants fewer choices, bigger text) ── */
+body.simple-mode { font-size: 17.5px; }
+body.simple-mode .proc-body span { display: none; }
+body.simple-mode .advanced, body.simple-mode #redact-fields { display: none !important; }
+body.simple-mode #opt-upload .field-grid label:nth-child(2),
+body.simple-mode #opt-upload .field-grid label:nth-child(3) { display: none; }
+body.simple-mode .meter-note { font-size: .95rem; }
+body.simple-mode .micro { font-size: 11.5px; }
 
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 900px) {

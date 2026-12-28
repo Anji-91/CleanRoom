@@ -39,7 +39,8 @@
   </section>
   <section class="verify">
     <div class="panel-head"><span class="micro">PROOF LEDGER</span><span class="micro">HONEST BOUNDS</span></div>
-    <p>Every run gives you a report with the SHA-256 fingerprint of each input and output and a plain list of metadata fields removed. It is a helpful audit trail, not a legal certificate — always double-check sensitive documents before sharing.</p>
+    <p>Every run gives you a report with the SHA-256 fingerprint of each input and output and a plain list of metadata fields removed. Cleaned-file reports list field names only, never your private values. A Privacy checkup report is read-only and may show matched samples, so keep it private too.</p>
+    <p><strong>Fail-closed redaction:</strong> if we cannot decode a PDF completely or cannot prove that every target word is gone, we produce no file and tell you why. Always open the cleaned file to check it visually before sharing. This slip is an audit trail, not a legal certificate.</p>
     <p class="hint" style="margin-left:1.25rem">Bundled open-source code: pdf-lib (MIT, <code>lib/PDF-LIB-LICENSE.md</code>). Everything else in this repository is MIT licensed.</p>
   </section>
 </main>

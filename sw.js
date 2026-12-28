@@ -1,13 +1,13 @@
 /* sw.js - caches the app so CleanRoom keeps working without internet.
    Only caches the app's own static files. Never handles user documents. */
-var CACHE = 'cleanroom-v1';
+var CACHE = 'cleanroom-v2';
 var FILES = [
   './', './index.html', './css/style.css', './icon.svg',
   './icon-192.png', './icon-512.png', './manifest.webmanifest',
-  './lib/pdf-lib.min.js', './js/app.js', './js/proof.js',
+  './lib/pdf-lib.min.js', './js/app.js', './js/proof.js', './js/i18n.js',
   './js/core/bytes.js', './js/core/hash.js', './js/core/zip.js',
-  './js/core/zipread.js', './js/core/metadata.js',
-  './js/jobs/clean.js', './js/jobs/upload.js', './js/jobs/readable.js',
+  './js/core/zipread.js', './js/core/metadata.js', './js/core/pdf-redact.js',
+  './js/jobs/clean.js', './js/jobs/upload.js', './js/jobs/readable.js', './js/jobs/checkup.js',
   './README.html', './PRIVACY.html'
 ];
 
