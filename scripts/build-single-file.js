@@ -37,6 +37,13 @@ html = html.replace(/href="PRIVACY\.html"/g, 'href="#privacy"');
 html = html.replace(/href="guides\.html"/g, 'href="#guide"');
 html = html.replace(/href="dist\/CleanRoom\.html"[^>]*>/g, 'href="#top"');
 
+// Project governance docs live on GitHub; point to them instead of broken local paths
+const REPO = 'https://github.com/Anji-91/CleanRoom/blob/main/';
+['SECURITY.html', 'FUNDING.html', 'GOVERNANCE.html', 'ROADMAP.html',
+ 'CHANGELOG.html', 'CODE_OF_CONDUCT.html', 'CONTRIBUTING.md'].forEach(function (name) {
+  html = html.split('href="' + name + '"').join('href="' + REPO + name + '"');
+});
+
 const inlineGuide = `
 <section id="guide" class="verify" style="margin-top:1.5rem">
   <div class="panel-head"><span class="micro">QUICK GUIDE</span><span class="micro">INCLUDED IN THIS FILE</span></div>

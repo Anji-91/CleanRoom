@@ -1,0 +1,26 @@
+name: Suggest a real-life problem
+description: Describe the human task you are trying to get done — not a tool name.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Plain words, e.g. "Send one PDF with my ID and photos to a landlord without exposing metadata."
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today instead?
+      description: What is slow, risky or confusing about the current way?
+  - type: input
+    id: filetypes
+    attributes:
+      label: File types involved
+      placeholder: "PDF, JPG, DOCX"
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach real personal files. We build for the task, not for your documents.

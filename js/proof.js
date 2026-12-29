@@ -12,7 +12,7 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function build(records, jobLabel) {
+  function build(records, jobLabel, watchdog) {
     var now = new Date().toISOString();
     var removedCount = 0;
     records.forEach(function (r) { removedCount += (r.found || []).length; });
@@ -25,6 +25,12 @@
       filesProcessed: records.length,
       itemsFoundOrChanged: removedCount,
       bytesUploaded: 0,
+      measured: watchdog ? {
+        uploadRequests: watchdog.uploadRequests,
+        externalRequests: watchdog.externalRequests,
+        localFilesLoaded: watchdog.localFilesLoaded,
+        method: watchdog.method
+      } : null,
       files: records.map(function (r) {
         return {
           input: r.inputName,
@@ -69,6 +75,8 @@
       '<p class="lead"><strong>0 bytes uploaded.</strong> Every file was processed inside your browser tab. ' +
       records.length + ' file(s) handled, ' + removedCount +
       (diagnostic ? ' finding(s). Diagnostic only — no files were changed.' : ' metadata item(s) or change(s) recorded.') +
+      (watchdog ? '<br><small>Measured by this tab: ' + watchdog.uploadRequests +
+        ' upload request(s), ' + watchdog.externalRequests + ' external request(s).</small>' : '') +
       '</p>\n' +
       '<table><thead><tr><th>File</th><th>Result</th><th>What was found / changed</th>' +
       '<th>SHA-256 before / after</th></tr></thead><tbody>' + rows + '</tbody></table>\n' +
@@ -132,7 +140,11 @@
     draw('Files processed: ' + summary.filesProcessed, M, y, 11, bold); y -= 16;
     draw('Findings / changes: ' + summary.itemsFoundOrChanged +
       (summary.diagnostic ? ' (diagnostic only — no files changed)' : ''), M, y, 11); y -= 16;
-    draw('Uploaded to any server: 0 bytes', M, y, 11, bold, blue); y -= 18;
+    draw('Uploaded to any server: 0 bytes', M, y, 11, bold, blue); y -= 16;
+    if (summary.measured) {
+      draw('Measured by this tab: ' + summary.measured.uploadRequests +
+        ' upload request(s), ' + summary.measured.externalRequests + ' external request(s)', M, y, 8.5, mono); y -= 18;
+    }
     line(y); y -= 18;
 
     summary.files.forEach(function (f, idx) {

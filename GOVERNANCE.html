@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Governance — CleanRoom</title><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="top-rule" aria-hidden="true"></div>
+<header class="masthead">
+  <a class="lockup" href="./"><span class="mark" aria-hidden="true"><span></span></span>
+  <span class="wordmark">CLEANROOM</span><span class="spec">LOCAL BENCH · V2</span></a>
+  <nav><a href="./">Open bench</a><a href="CONTRIBUTING.md">Contribute</a><a href="ROADMAP.html">Roadmap</a></nav>
+</header>
+<main id="main">
+  <section class="thesis">
+    <div class="thesis-main"><h1>How decisions <em>are made.</em></h1>
+    <p>Small, open, and anchored to a promise that cannot quietly be changed.</p></div>
+    <div class="thesis-side" aria-hidden="true"><span class="micro">OPEN SOURCE · MIT</span><span class="micro">PUBLIC RELEASE LOG</span></div>
+  </section>
+  <div class="progress-rule" aria-hidden="true"></div>
+
+  <section class="verify" style="margin-top:1.5rem">
+    <div class="panel-head"><span class="micro">THE LOCKED PROMISE</span><span class="micro">CANNOT BE CHANGED SILENTLY</span></div>
+    <p>These principles are part of the project's identity, documented in this file and in <a href="FUNDING.html">FUNDING.html</a>:</p>
+    <ol style="margin:.9rem 1.25rem 0 2.2rem;padding:0;color:var(--muted)">
+      <li>User files are never uploaded; the app stays static and client-side.</li>
+      <li>No advertising, no analytics, no accounts, no watermarks, no daily limits.</li>
+      <li>The six core procedures stay free forever.</li>
+      <li>If a safety check cannot verify a result, we produce no file (fail closed).</li>
+      <li>No crypto token, wallet connection or lookalike-domain branding.</li>
+    </ol>
+    <p>Changing any of these would require a public issue, a clear explanation, and a major version release — never a quiet edit.</p>
+  </section>
+
+  <section class="verify">
+    <div class="panel-head"><span class="micro">WHO MAINTAINS IT</span><span class="micro">OPEN CONTRIBUTORS</span></div>
+    <p>The repository owner (<a href="https://github.com/Anji-91">@Anji-91</a>) merges changes. Anyone can propose a procedure, a recipe, a translation or a fix via a pull request. See <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> for the simple rules and the two build scripts.</p>
+  </section>
+
+  <section class="verify">
+    <div class="panel-head"><span class="micro">QUALITY BAR</span><span class="micro">BEFORE EVERY RELEASE</span></div>
+    <p>Every release must pass <code>node --test tests/*.test.js</code>, a real browser check, an accessibility audit, a zero-upload network check, and regeneration of the one-file USB edition (<code>dist/CleanRoom.html</code>). Every release is recorded in <a href="CHANGELOG.html">CHANGELOG.html</a>.</p>
+  </section>
+</main>
+<footer class="footer">
+  <div><strong>CLEANROOM</strong> <span class="micro">· A PRIVATE WORK BENCH</span></div>
+  <nav><a href="./">Bench</a><a href="SECURITY.html">Security</a><a href="FUNDING.html">Funding</a><a href="CODE_OF_CONDUCT.html">Conduct</a></nav>
+  <span class="micro">MIT LICENSE · NO DATA COLLECTION</span>
+</footer>
+</body>
+</html>

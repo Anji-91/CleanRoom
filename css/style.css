@@ -191,6 +191,10 @@ a:hover { color: var(--blue); }
 .ticks i { flex: 1; height: 7px; background: var(--line); }
 .ticks i:first-child { height: 15px; width: 3px; flex: 0 0 3px; background: var(--blue); }
 .meter-note { margin: 0; font-size: .82rem; color: var(--muted); }
+.meter-audit {
+  margin: .45rem 0 0; font-family: var(--mono); font-size: .74rem;
+  color: var(--blue); border-top: 1px solid var(--line-soft); padding-top: .45rem;
+}
 .meter.running .meter-value { color: var(--stamp); }
 .meter.done .meter-value::after { content: ' ✓'; }
 
@@ -361,6 +365,9 @@ textarea:focus { border-color: var(--blue); }
 .footer nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .88rem; }
 .footer nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .footer nav a:hover { color: var(--blue); text-decoration: underline; }
+.footer-docs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .55rem 1rem; font-family: var(--mono); font-size: .78rem; }
+.footer-docs a { color: var(--muted); text-decoration: none; }
+.footer-docs a:hover { color: var(--blue); text-decoration: underline; }
 
 /* ── Simple view (for anyone who wants fewer choices, bigger text) ── */
 body.simple-mode { font-size: 17.5px; }

@@ -78,6 +78,12 @@
     renderPacketOrder();
   }
 
+  function updateAudit(w) {
+    if (!w || !$('meter-audit')) return;
+    $('meter-audit').textContent = 'Measured: ' + w.uploadRequests +
+      ' upload request(s) · ' + w.externalRequests + ' external load(s)';
+  }
+
   function setProgress(percent, mode, note) {
     document.documentElement.style.setProperty('--progress', percent + '%');
     var meter = $('meter');
@@ -427,7 +433,9 @@
     }
 
     chain.then(function () {
-      state.proof = C.Proof.build(state.records, state.jobLabel);
+      var measured = C.Watchdog ? C.Watchdog.scan() : null;
+      state.proof = C.Proof.build(state.records, state.jobLabel, measured);
+      updateAudit(measured);
       setProgress(100, 'done', 'Finished locally. 0 bytes sent.');
       $('status').textContent = state.cancel ? 'Stopped. Partial results shown below.'
         : 'Finished. Everything stayed on your device.';
@@ -602,7 +610,9 @@
         return Promise.all(records).then(function (recs) {
           state.records = recs;
           state.jobLabel = s.job + ' (restored from this device)';
-          state.proof = C.Proof.build(recs, state.jobLabel);
+          var measured = C.Watchdog ? C.Watchdog.scan() : null;
+          state.proof = C.Proof.build(recs, state.jobLabel, measured);
+          updateAudit(measured);
           setProgress(100, 'done', 'Restored locally. 0 bytes sent.');
           $('status').textContent = 'Restored ' + recs.length + ' file(s) from local history — ready to download again.';
           renderResults();
@@ -618,6 +628,7 @@
 
     updateOptions();
     renderFiles();
+    if (C.Watchdog) updateAudit(C.Watchdog.start());
 
     // Apply a shared #recipe= link on page load
     if (location.hash.indexOf('#recipe=') === 0) {

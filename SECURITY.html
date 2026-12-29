@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security — CleanRoom</title><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="top-rule" aria-hidden="true"></div>
+<header class="masthead">
+  <a class="lockup" href="./"><span class="mark" aria-hidden="true"><span></span></span>
+  <span class="wordmark">CLEANROOM</span><span class="spec">LOCAL BENCH · V2</span></a>
+  <nav><a href="./">Open bench</a><a href="PRIVACY.html">Privacy</a><a href="GOVERNANCE.html">Governance</a></nav>
+</header>
+<main id="main">
+  <section class="thesis">
+    <div class="thesis-main"><h1>Security <em>policy.</em></h1>
+    <p>How we protect your files, what we promise, and how to report a problem safely.</p></div>
+    <div class="thesis-side" aria-hidden="true"><span class="micro">FAIL CLOSED</span><span class="micro">0 BYTES SENT</span></div>
+  </section>
+  <div class="progress-rule" aria-hidden="true"></div>
+
+  <section class="verify" style="margin-top:1.5rem">
+    <div class="panel-head"><span class="micro">THREAT MODEL</span><span class="micro">WHAT WE DESIGN AGAINST</span></div>
+    <p>CleanRoom assumes the person handling a document may be on a shared computer, a phone, or an untrusted network. So the app is **static HTML + JavaScript only**: no file-upload endpoint, no server-side document processing, no third-party CDN, no analytics, no advertising, no account system.</p>
+    <p>Every procedure runs in browser memory. Nothing is written to disk unless you explicitly opt into 24-hour local history, and then it stays only in this browser's IndexedDB until you erase it.</p>
+  </section>
+
+  <section class="verify">
+    <div class="panel-head"><span class="micro">FAIL-CLOSED SAFETY</span><span class="micro">NO GUESSES</span></div>
+    <p>Text redaction in PDFs is verified before any file is returned: we re-scan the finished PDF and check that none of your target words remain. If a PDF uses an encoding we cannot fully decode, or a portal KB limit cannot be met, **no file is produced**.</p>
+    <p>Cleaned-file proof reports list metadata field names only — never your private values. A read-only Privacy checkup report may show matched samples, so treat it as private too.</p>
+  </section>
+
+  <section class="verify">
+    <div class="panel-head"><span class="micro">REPORT A VULNERABILITY</span><span class="micro">PRIVATE, NOT PUBLIC</span></div>
+    <p>Please <strong>do not open a public issue</strong> for a security flaw. Instead, open a private GitHub security advisory on <a href="https://github.com/Anji-91/CleanRoom/security/advisories/new">Anji-91/CleanRoom</a>, or email the maintainer listed in the repository profile.</p>
+    <ol style="margin:.9rem 1.25rem 0 2.2rem;padding:0;color:var(--muted)">
+      <li>Describe the issue and the steps to reproduce it with a <strong>harmless synthetic test file</strong> — never a real personal document.</li>
+      <li>Include your browser, device and CleanRoom version.</li>
+      <li>We will acknowledge within 7 days, fix high-severity issues promptly, and credit you if you wish.</li>
+    </ol>
+    <p class="hint" style="margin-left:1.25rem">Supported: the latest published release. Older saved HTML copies should be replaced with the current <a href="dist/CleanRoom.html" download>one-file build</a>.</p>
+  </section>
+
+  <section class="verify">
+    <div class="panel-head"><span class="micro">VERIFY YOURSELF</span><span class="micro">30 SECONDS</span></div>
+    <p>The bench shows a <strong>Measured</strong> line from your browser's own Performance Resource Timing. For the gold standard, press <kbd>F12</kbd> → <strong>Network</strong> → <strong>All</strong>, run a procedure on a test file, confirm there is no upload, then switch to <strong>Offline</strong> and run it again.</p>
+  </section>
+</main>
+<footer class="footer">
+  <div><strong>CLEANROOM</strong> <span class="micro">· A PRIVATE WORK BENCH</span></div>
+  <nav><a href="./">Bench</a><a href="PRIVACY.html">Privacy</a><a href="FUNDING.html">Funding</a><a href="GOVERNANCE.html">Governance</a></nav>
+  <span class="micro">MIT LICENSE · NO DATA COLLECTION</span>
+</footer>
+</body>
+</html>

@@ -201,6 +201,10 @@ a:hover { color: var(--blue); }
 .ticks i { flex: 1; height: 7px; background: var(--line); }
 .ticks i:first-child { height: 15px; width: 3px; flex: 0 0 3px; background: var(--blue); }
 .meter-note { margin: 0; font-size: .82rem; color: var(--muted); }
+.meter-audit {
+  margin: .45rem 0 0; font-family: var(--mono); font-size: .74rem;
+  color: var(--blue); border-top: 1px solid var(--line-soft); padding-top: .45rem;
+}
 .meter.running .meter-value { color: var(--stamp); }
 .meter.done .meter-value::after { content: ' ✓'; }
 
@@ -371,6 +375,9 @@ textarea:focus { border-color: var(--blue); }
 .footer nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .88rem; }
 .footer nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .footer nav a:hover { color: var(--blue); text-decoration: underline; }
+.footer-docs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .55rem 1rem; font-family: var(--mono); font-size: .78rem; }
+.footer-docs a { color: var(--muted); text-decoration: none; }
+.footer-docs a:hover { color: var(--blue); text-decoration: underline; }
 
 /* ── Simple view (for anyone who wants fewer choices, bigger text) ── */
 body.simple-mode { font-size: 17.5px; }
@@ -532,6 +539,7 @@ body.simple-mode .micro { font-size: 11.5px; }
               <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
             <p class="meter-note" id="meter-note" data-i18n="meter.note">Processing happens on your device.</p>
+            <p class="meter-audit" id="meter-audit">Measured: 0 upload requests · 0 external loads</p>
           </div>
         </aside>
 
@@ -746,6 +754,14 @@ body.simple-mode .micro { font-size: 11.5px; }
       <a href="https://github.com/Anji-91/CleanRoom/archive/refs/heads/main.zip">Offline ZIP</a>
     </nav>
     <span class="micro">MIT LICENSE · NO ADVERTISING · NO DATA COLLECTION</span>
+    <div class="footer-docs" aria-label="Project information">
+      <a href="https://github.com/Anji-91/CleanRoom/blob/main/SECURITY.html">Security</a>
+      <a href="https://github.com/Anji-91/CleanRoom/blob/main/FUNDING.html">Funding</a>
+      <a href="https://github.com/Anji-91/CleanRoom/blob/main/GOVERNANCE.html">Governance</a>
+      <a href="https://github.com/Anji-91/CleanRoom/blob/main/ROADMAP.html">Roadmap</a>
+      <a href="https://github.com/Anji-91/CleanRoom/blob/main/CHANGELOG.html">Changelog</a>
+      <a href="https://github.com/Anji-91/CleanRoom/blob/main/CODE_OF_CONDUCT.html">Conduct</a>
+    </div>
   </footer>
 
   <!-- Plain scripts: no build step, no bundler, works even from a USB stick -->
@@ -2340,6 +2356,85 @@ body.simple-mode .micro { font-size: 11.5px; }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
+  <script>/* js/core/watchdog.js */
+/* watchdog.js - measures what this tab actually sends.
+   Reads the browser's own performance resource list and watches new requests.
+   Counts: upload-like requests (fetch / XHR / beacon / ping) and any request
+   to a different origin. Purely observational — adds no network activity. */
+(function (root) {
+  'use strict';
+
+  var ns = root.CleanRoom || {};
+  var origin = (typeof location !== 'undefined' && location.origin) || '';
+  var seen = { upload: 0, external: 0, total: 0 };
+  var samples = [];
+
+  function classify(entry, pageOrigin) {
+    var type = entry.initiatorType || '';
+    var url = entry.name || '';
+    var base = pageOrigin || origin;
+    var isUpload = /^(fetch|xmlhttprequest|beacon|ping|other)$/.test(type) &&
+      !/\.(js|css|html|svg|png|woff2?)(\?|$)/i.test(url);
+    var isExternal = false;
+    try {
+      if (url.indexOf('data:') === 0 || url.indexOf('blob:') === 0) isExternal = false;
+      else if (base) isExternal = new URL(url).origin !== base;
+      else isExternal = /^https?:\/\//i.test(url);
+    } catch (e) { /* ignore odd URLs */ }
+    return { isUpload: isUpload, isExternal: isExternal, type: type, url: url };
+  }
+
+  function scan() {
+    var entries = (typeof performance !== 'undefined' && performance.getEntriesByType)
+      ? performance.getEntriesByType('resource') : [];
+    var upload = 0, external = 0;
+    samples = [];
+    entries.forEach(function (e) {
+      var c = classify(e);
+      if (c.isUpload) upload++;
+      if (c.isExternal) external++;
+      if (c.isUpload || c.isExternal) samples.push(c.type + ': ' + c.url.slice(0, 120));
+    });
+    seen = { upload: upload, external: external, total: entries.length };
+    return snapshot();
+  }
+
+  function snapshot() {
+    return {
+      uploadRequests: seen.upload,
+      externalRequests: seen.external,
+      localFilesLoaded: seen.total,
+      samples: samples.slice(0, 10),
+      measuredAt: new Date().toISOString(),
+      method: 'Browser Performance Resource Timing (DevTools Network -> All is the gold standard)'
+    };
+  }
+
+  function start() {
+    if (typeof PerformanceObserver === 'function') {
+      try {
+        var obs = new PerformanceObserver(function (list) {
+          list.getEntries().forEach(function (e) {
+            var c = classify(e);
+            seen.total++;
+            if (c.isUpload) seen.upload++;
+            if (c.isExternal) seen.external++;
+            if (c.isUpload || c.isExternal) samples.push(c.type + ': ' + c.url.slice(0, 120));
+          });
+        });
+        obs.observe({ type: 'resource', buffered: true });
+      } catch (e) { /* older browser: scan() still works */ }
+    }
+    return scan();
+  }
+
+  var api = { start: start, scan: scan, snapshot: snapshot, classify: classify };
+  ns.Watchdog = api;
+  root.CleanRoom = ns;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
   <script>/* js/proof.js */
 /* proof.js - builds the human-readable Proof Report after every run.
    Shows exactly what changed, which hidden fields were removed, and the
@@ -2355,7 +2450,7 @@ body.simple-mode .micro { font-size: 11.5px; }
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function build(records, jobLabel) {
+  function build(records, jobLabel, watchdog) {
     var now = new Date().toISOString();
     var removedCount = 0;
     records.forEach(function (r) { removedCount += (r.found || []).length; });
@@ -2368,6 +2463,12 @@ body.simple-mode .micro { font-size: 11.5px; }
       filesProcessed: records.length,
       itemsFoundOrChanged: removedCount,
       bytesUploaded: 0,
+      measured: watchdog ? {
+        uploadRequests: watchdog.uploadRequests,
+        externalRequests: watchdog.externalRequests,
+        localFilesLoaded: watchdog.localFilesLoaded,
+        method: watchdog.method
+      } : null,
       files: records.map(function (r) {
         return {
           input: r.inputName,
@@ -2412,6 +2513,8 @@ body.simple-mode .micro { font-size: 11.5px; }
       '<p class="lead"><strong>0 bytes uploaded.</strong> Every file was processed inside your browser tab. ' +
       records.length + ' file(s) handled, ' + removedCount +
       (diagnostic ? ' finding(s). Diagnostic only — no files were changed.' : ' metadata item(s) or change(s) recorded.') +
+      (watchdog ? '<br><small>Measured by this tab: ' + watchdog.uploadRequests +
+        ' upload request(s), ' + watchdog.externalRequests + ' external request(s).</small>' : '') +
       '</p>\n' +
       '<table><thead><tr><th>File</th><th>Result</th><th>What was found / changed</th>' +
       '<th>SHA-256 before / after</th></tr></thead><tbody>' + rows + '</tbody></table>\n' +
@@ -2475,7 +2578,11 @@ body.simple-mode .micro { font-size: 11.5px; }
     draw('Files processed: ' + summary.filesProcessed, M, y, 11, bold); y -= 16;
     draw('Findings / changes: ' + summary.itemsFoundOrChanged +
       (summary.diagnostic ? ' (diagnostic only — no files changed)' : ''), M, y, 11); y -= 16;
-    draw('Uploaded to any server: 0 bytes', M, y, 11, bold, blue); y -= 18;
+    draw('Uploaded to any server: 0 bytes', M, y, 11, bold, blue); y -= 16;
+    if (summary.measured) {
+      draw('Measured by this tab: ' + summary.measured.uploadRequests +
+        ' upload request(s), ' + summary.measured.externalRequests + ' external request(s)', M, y, 8.5, mono); y -= 18;
+    }
     line(y); y -= 18;
 
     summary.files.forEach(function (f, idx) {
@@ -3608,6 +3715,12 @@ window.CleanRoom.CommunityRecipes = [
     renderPacketOrder();
   }
 
+  function updateAudit(w) {
+    if (!w || !$('meter-audit')) return;
+    $('meter-audit').textContent = 'Measured: ' + w.uploadRequests +
+      ' upload request(s) · ' + w.externalRequests + ' external load(s)';
+  }
+
   function setProgress(percent, mode, note) {
     document.documentElement.style.setProperty('--progress', percent + '%');
     var meter = $('meter');
@@ -3957,7 +4070,9 @@ window.CleanRoom.CommunityRecipes = [
     }
 
     chain.then(function () {
-      state.proof = C.Proof.build(state.records, state.jobLabel);
+      var measured = C.Watchdog ? C.Watchdog.scan() : null;
+      state.proof = C.Proof.build(state.records, state.jobLabel, measured);
+      updateAudit(measured);
       setProgress(100, 'done', 'Finished locally. 0 bytes sent.');
       $('status').textContent = state.cancel ? 'Stopped. Partial results shown below.'
         : 'Finished. Everything stayed on your device.';
@@ -4132,7 +4247,9 @@ window.CleanRoom.CommunityRecipes = [
         return Promise.all(records).then(function (recs) {
           state.records = recs;
           state.jobLabel = s.job + ' (restored from this device)';
-          state.proof = C.Proof.build(recs, state.jobLabel);
+          var measured = C.Watchdog ? C.Watchdog.scan() : null;
+          state.proof = C.Proof.build(recs, state.jobLabel, measured);
+          updateAudit(measured);
           setProgress(100, 'done', 'Restored locally. 0 bytes sent.');
           $('status').textContent = 'Restored ' + recs.length + ' file(s) from local history — ready to download again.';
           renderResults();
@@ -4148,6 +4265,7 @@ window.CleanRoom.CommunityRecipes = [
 
     updateOptions();
     renderFiles();
+    if (C.Watchdog) updateAudit(C.Watchdog.start());
 
     // Apply a shared #recipe= link on page load
     if (location.hash.indexOf('#recipe=') === 0) {

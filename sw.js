@@ -1,6 +1,6 @@
 /* sw.js - caches the app so CleanRoom keeps working without internet.
    Only caches the app's own static files. Never handles user documents. */
-var CACHE = 'cleanroom-v5';
+var CACHE = 'cleanroom-v6';
 var FILES = [
   './', './index.html', './guides.html', './css/style.css', './icon.svg',
   './icon-192.png', './icon-512.png', './manifest.webmanifest',
@@ -9,11 +9,12 @@ var FILES = [
   './js/core/bytes.js', './js/core/hash.js', './js/core/zip.js',
   './js/core/zipread.js', './js/core/metadata.js', './js/core/pdf-redact.js',
   './js/core/packet.js', './js/core/accessibility.js',
-  './js/core/recipes.js', './js/core/history.js',
+  './js/core/recipes.js', './js/core/history.js', './js/core/watchdog.js',
   './js/jobs/clean.js', './js/jobs/upload.js', './js/jobs/readable.js',
   './js/jobs/checkup.js', './js/jobs/packet.js', './js/jobs/audit.js',
   './dist/CleanRoom.html',
-  './README.html', './PRIVACY.html'
+  './README.html', './PRIVACY.html', './SECURITY.html', './FUNDING.html',
+  './GOVERNANCE.html', './ROADMAP.html', './CHANGELOG.html', './CODE_OF_CONDUCT.html'
 ];
 
 self.addEventListener('install', function (e) {
