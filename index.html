@@ -22,6 +22,7 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="README.html" data-i18n="nav.guide">Guide</a>
+      <a href="guides.html" data-i18n="nav.guides">Real-life guides</a>
       <a href="PRIVACY.html" data-i18n="nav.privacy">Privacy</a>
       <a href="https://github.com/Anji-91/CleanRoom" data-i18n="nav.source">Source</a>
       <label class="lang-pick"><span class="micro">LANG</span>
@@ -272,6 +273,10 @@
             <input type="file" id="recipe-input" accept=".json,application/json" hidden>
           </div>
           <p class="hint">A small JSON file or link with your procedure settings — no files inside.</p>
+          <label for="community-recipe" class="micro" style="display:block;margin-top:.6rem">READY-MADE RECIPES FROM THE COMMUNITY</label>
+          <select id="community-recipe" aria-label="Choose a community recipe">
+            <option value="">Choose a ready-made setup…</option>
+          </select>
         </div>
         <div class="extra-group">
           <span class="micro" data-i18n="extra.history">REMEMBER RESULTS (OPTIONAL, OFF BY DEFAULT)</span>
@@ -321,6 +326,8 @@
       <a href="README.html" data-i18n="nav.guide">Guide</a>
       <a href="PRIVACY.html" data-i18n="nav.privacy">Privacy</a>
       <a href="https://github.com/Anji-91/CleanRoom" data-i18n="nav.source">Source</a>
+      <a href="dist/CleanRoom.html" download>CleanRoom.html (one file)</a>
+      <a href="guides.html">Real-life guides</a>
       <a href="https://github.com/Anji-91/CleanRoom/archive/refs/heads/main.zip">Offline ZIP</a>
     </nav>
     <span class="micro">MIT LICENSE · NO ADVERTISING · NO DATA COLLECTION</span>
@@ -340,6 +347,7 @@
   <script src="js/core/history.js"></script>
   <script src="js/proof.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/community-recipes.js"></script>
   <script src="js/jobs/clean.js"></script>
   <script src="js/jobs/upload.js"></script>
   <script src="js/jobs/readable.js"></script>

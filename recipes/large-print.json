@@ -1,0 +1,7 @@
+{
+  "app": "CleanRoom",
+  "version": 1,
+  "name": "Extra-large print (24 pt) for low vision",
+  "job": "readable",
+  "options": { "fontSize": 24 }
+}

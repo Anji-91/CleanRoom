@@ -388,7 +388,9 @@ body.simple-mode .micro { font-size: 11.5px; }
   .masthead, .thesis, .footer { padding-left: 1.1rem; padding-right: 1.1rem; }
   .progress-rule { margin: 0 1.1rem; width: calc(100% - 2.2rem); }
   .lockup .spec { display: none; }
-  .masthead nav { gap: .8rem; font-size: .84rem; }
+  .masthead nav { gap: .55rem; font-size: .78rem; }
+  .masthead nav a, .simple-toggle { white-space: nowrap; }
+  .simple-toggle { padding: .3rem .5rem; font-size: .78rem; }
   .panel-head { padding: .7rem 1rem; }
   .proc { grid-template-columns: 3.4rem 1fr auto; padding: .9rem 1rem; }
   .dropzone, .tool-row, .file-list, .settings, .action-bar { margin-left: 1rem; margin-right: 1rem; }

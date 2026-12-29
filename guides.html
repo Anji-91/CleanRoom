@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real-life guides — CleanRoom</title><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="top-rule" aria-hidden="true"></div>
+<header class="masthead">
+  <a class="lockup" href="./"><span class="mark" aria-hidden="true"><span></span></span>
+  <span class="wordmark">CLEANROOM</span><span class="spec">LOCAL BENCH · V2</span></a>
+  <nav><a href="./">Open bench</a><a href="README.html">Guide</a><a href="PRIVACY.html">Privacy</a><a href="https://github.com/Anji-91/CleanRoom">Source</a></nav>
+</header>
+<main id="main">
+  <section class="thesis">
+    <div class="thesis-main"><h1>Real-life <em>guides.</em></h1>
+    <p>Plain steps for everyday situations. No jargon, no accounts, no uploads — just your files on your device.</p></div>
+    <div class="thesis-side" aria-hidden="true"><span class="micro">3 WALKTHROUGHS</span><span class="micro">WORKS OFFLINE</span></div>
+  </section>
+  <div class="progress-rule" aria-hidden="true"></div>
+
+  <section class="verify" style="margin-top:1.5rem">
+    <div class="panel-head"><span class="micro">GUIDE 01</span><span class="micro">BEFORE YOU SEND FILES TO A LANDLORD OR EMPLOYER</span></div>
+    <p><strong>The problem:</strong> a scanned ID or payslip often carries your camera's GPS location, the scanner software name, and hidden comments from whoever prepared it.</p>
+    <ol style="margin:1rem 1.25rem 0 2.2rem;padding:0;color:var(--muted)">
+      <li>On the bench, choose <strong>CR—04 Privacy checkup</strong> and drop the files. Nothing is changed yet — you will see exactly what they reveal.</li>
+      <li>Click <strong>"Clean these files now"</strong> to switch to CR—01.</li>
+      <li>If the PDF contains your name or ID number in the text you want removed, tick <strong>"Remove specific words or numbers from PDF text"</strong> and type them, one per line.</li>
+      <li>Run the procedure. Download the cleaned copies and the <strong>Proof slip (PDF)</strong> for your own records.</li>
+      <li>Open each cleaned file once to check it looks right before emailing it.</li>
+    </ol>
+    <p class="hint" style="margin-left:1.25rem">If a word cannot be verified as removed, CleanRoom produces no file — it never guesses with private data.</p>
+  </section>
+
+  <section class="verify">
+    <div class="panel-head"><span class="micro">GUIDE 02</span><span class="micro">PREPARING A VISA OR GOVERNMENT UPLOAD FROM YOUR PHONE</span></div>
+    <p><strong>The problem:</strong> portals reject files for being a few KB too large, a photo in the wrong format, or scattered across multiple uploads.</p>
+    <ol style="margin:1rem 1.25rem 0 2.2rem;padding:0;color:var(--muted)">
+      <li>For a passport photo: choose <strong>CR—03 Ready to upload</strong>, select "USCIS 2×2 in · 4×6 sheet" or "35×45 mm", and drop your photo. It prints a 300 DPI 4×6 sheet locally.</li>
+      <li>For a photo with a strict size limit: choose JPG, enter the exact KB limit (for example <code>240</code>), and run. EXIF/GPS is stripped automatically.</li>
+      <li>To send several documents as one upload: choose <strong>CR—05 Build one PDF packet</strong>, arrange files with the ↑/↓ arrows, add a title, and tick the cover sheet with checklist.</li>
+      <li>Set the portal's maximum KB if you know it. If the packet cannot meet it, no file is produced — you can split the packet instead.</li>
+    </ol>
+    <p class="hint" style="margin-left:1.25rem">On a phone, keep PDFs under ~25–35 MB per batch. Install CleanRoom from your browser menu to use it offline at an internet café or embassy.</p>
+  </section>
+
+  <section class="verify">
+    <div class="panel-head"><span class="micro">GUIDE 03</span><span class="micro">MAKING A DOCUMENT READABLE FOR A PARENT OR A FRIEND</span></div>
+    <p><strong>The problem:</strong> tiny pale print, missing headings and dense blocks make everyday letters, bills and instructions hard to read.</p>
+    <ol style="margin:1rem 1.25rem 0 2.2rem;padding:0;color:var(--muted)">
+      <li>Choose <strong>CR—06 Readability check</strong> and drop the document to see what is hard to read — tiny fonts, low contrast, missing titles, no headings.</li>
+      <li>Click <strong>"Make it easy to read now"</strong> to switch to CR—02, and pick 20 pt or 24 pt text.</li>
+      <li>Run it. You get a large-print PDF plus an accessible HTML page that keeps every language and works with screen readers.</li>
+      <li>Print the PDF at 100% scale (do not "fit to page", which shrinks the text again).</li>
+    </ol>
+    <p class="hint" style="margin-left:1.25rem">Scanned image-only PDFs have no text layer; the check will say so honestly rather than claiming a fix.</p>
+  </section>
+
+  <section class="verify">
+    <div class="panel-head"><span class="micro">STILL NOT SURE?</span><span class="micro">30-SECOND PROOF</span></div>
+    <p>Press <kbd>F12</kbd> → <strong>Network</strong> → <strong>All</strong>, run any procedure with a harmless test file, and confirm there is no upload. Then switch to <strong>Offline</strong> and run it again. Full details on the <a href="PRIVACY.html">Privacy page</a>.</p>
+  </section>
+</main>
+<footer class="footer">
+  <div><strong>CLEANROOM</strong> <span class="micro">· A PRIVATE WORK BENCH</span></div>
+  <nav><a href="./">Bench</a><a href="README.html">Guide</a><a href="PRIVACY.html">Privacy</a><a href="dist/CleanRoom.html" download>CleanRoom.html (one file)</a><a href="https://github.com/Anji-91/CleanRoom">Source</a></nav>
+  <span class="micro">MIT LICENSE · NO DATA COLLECTION</span>
+</footer>
+</body>
+</html>

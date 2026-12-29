@@ -1,0 +1,7 @@
+{
+  "app": "CleanRoom",
+  "version": 1,
+  "name": "Small JPG under 240 KB (portal limit)",
+  "job": "upload",
+  "options": { "format": "jpeg", "targetKB": 240, "maxEdge": 1600 }
+}

@@ -1,0 +1,7 @@
+{
+  "app": "CleanRoom",
+  "version": 1,
+  "name": "Maximum privacy clean (strip metadata + verify PDF redaction)",
+  "job": "clean",
+  "options": { "redactPii": true, "redactPdf": true }
+}

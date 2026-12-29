@@ -18,11 +18,25 @@ Every run ends with a **Proof Report** (printable stamped PDF, HTML or JSON) sho
 
 Extra help: **Simple view** (bigger text, fewer choices), **English / हिन्दी / Español** interface, folder drag-and-drop, a **Cancel** button, and a friendly warning for very large batches.
 
-**Recipes** save your procedure settings as a small JSON file or `#recipe=` link you can share — no files inside, strictly validated on load. **Local history is off by default**: only if you tick "Remember results", finished files stay in this browser's IndexedDB for 24 hours so a refresh won't lose them, with a one-click **Erase all saved files** button. Nothing is uploaded in any of this.
+**Recipes** save your procedure settings as a small JSON file or `#recipe=` link you can share — no files inside, strictly validated on load. The **community recipe** picker offers ready-made setups contributed via `recipes/*.json`; they are compiled into `js/community-recipes.js`, so the site never fetches them at runtime. See [CONTRIBUTING.md](CONTRIBUTING.md) to add one.
+
+**Local history is off by default**: only if you tick "Remember results", finished files stay in this browser's IndexedDB for 24 hours so a refresh won't lose them, with a one-click **Erase all saved files** button. Nothing is uploaded in any of this.
+
+**Real-life guides** ([guides.html](guides.html)): plain step-by-step walkthroughs for sending documents safely, preparing phone uploads for a visa portal, and making documents readable for a family member.
+
+### Build scripts (optional, no npm install)
+
+```bash
+node scripts/build-recipes.js       # compile recipes/*.json -> js/community-recipes.js
+node scripts/build-single-file.js   # build dist/CleanRoom.html (one-file USB edition)
+```
+
+The site itself needs no build step; these scripts only regenerate the two generated files when contributors change them.
 
 ## How to use it
 
 - **Online:** open the published site (GitHub Pages link in the repository About section).
+- **One file for a USB stick:** download [`dist/CleanRoom.html`](dist/CleanRoom.html) (~680 KB) — a single self-contained file with all styles, code, and an in-file guide and privacy page. Copy it to a USB drive and double-click on any laptop, with no internet.
 - **Offline on your computer:** click **Download offline copy (ZIP)** on the site, or download this repository as ZIP, unzip it, and **double-click `index.html`**. It works directly from your hard drive or a USB stick.
 - **Install on phone / laptop:** open the site in Chrome, Edge or Safari and choose **Add to Home Screen / Install**. After that it works without internet.
 
@@ -68,6 +82,11 @@ CleanRoom/
 ├── js/i18n.js          English / Hindi / Spanish interface labels
 ├── js/jobs/            Six jobs: clean, readable, upload, checkup, packet, audit
 ├── lib/pdf-lib.min.js  Vendored PDF library (MIT, offline)
+├── recipes/            Community recipe JSON files (PRs welcome)
+├── scripts/            build-recipes.js + build-single-file.js
+├── dist/CleanRoom.html One-file offline USB edition (~680 KB)
+├── guides.html         Plain-language real-life walkthroughs
+├── CONTRIBUTING.md     How to add a recipe or report a problem
 ├── tests/              Automated tests (node --test tests/*.test.js)
 ├── icon.svg + PNGs     App icons
 ├── manifest.webmanifest + sw.js   Offline installable app

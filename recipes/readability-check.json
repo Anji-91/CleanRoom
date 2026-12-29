@@ -1,0 +1,7 @@
+{
+  "app": "CleanRoom",
+  "version": 1,
+  "name": "Read-only readability check",
+  "job": "audit",
+  "options": {}
+}

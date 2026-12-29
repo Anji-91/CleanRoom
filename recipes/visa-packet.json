@@ -1,0 +1,7 @@
+{
+  "app": "CleanRoom",
+  "version": 1,
+  "name": "A4 application packet with cover sheet",
+  "job": "packet",
+  "options": { "title": "Application Packet", "paper": "a4", "cover": true, "checklist": true }
+}

@@ -561,6 +561,24 @@
     $('clean-now').onclick = function () { switchTo('clean'); };
     $('readable-now').onclick = function () { switchTo('readable'); };
 
+    // Community recipes (embedded, validated, no fetch)
+    var select = $('community-recipe');
+    (C.CommunityRecipes || []).forEach(function (r, i) {
+      var opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = r.name + '  (' + r.job + ')';
+      select.appendChild(opt);
+    });
+    select.onchange = function () {
+      if (select.value === '') return;
+      var r = (C.CommunityRecipes || [])[Number(select.value)];
+      if (!r) return;
+      var v = C.Recipes.validate(r);
+      if (v.ok) applyOptions(v.recipe.job, v.recipe.options);
+      else $('status').textContent = 'Community recipe rejected: ' + v.errors[0];
+      select.value = '';
+    };
+
     $('save-recipe').onclick = saveRecipe;
     $('load-recipe').onclick = function () { $('recipe-input').click(); };
     $('recipe-input').onchange = function (e) {

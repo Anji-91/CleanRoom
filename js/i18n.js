@@ -6,7 +6,7 @@
 
   var DICT = {
     en: {
-      'nav.guide': 'Guide', 'nav.privacy': 'Privacy', 'nav.source': 'Source',
+      'nav.guide': 'Guide', 'nav.guides': 'Real-life guides', 'nav.privacy': 'Privacy', 'nav.source': 'Source',
       'thesis.h1a': 'Nothing leaves', 'thesis.h1b': 'this room.',
       'thesis.p': 'Pick a procedure. Drop your files. Get clean copies and a signed proof slip — all inside this browser tab.',
       'meta.noserver': 'NO SERVER · NO ACCOUNT · NO ADS',
@@ -46,7 +46,7 @@
       'footer.tag': '· A PRIVATE WORK BENCH FOR EVERYDAY FILES'
     },
     hi: {
-      'nav.guide': 'गाइड', 'nav.privacy': 'गोपनीयता', 'nav.source': 'स्रोत',
+      'nav.guide': 'गाइड', 'nav.guides': 'रोज़मर्रा के उपाय', 'nav.privacy': 'गोपनीयता', 'nav.source': 'स्रोत',
       'thesis.h1a': 'आपकी फ़ाइलें', 'thesis.h1b': 'यहीं रहती हैं।',
       'thesis.p': 'एक काम चुनें, फ़ाइलें डालें, साफ़ कॉपी और प्रमाण-पर्ची पाएँ — सब आपके ब्राउज़र में।',
       'meta.noserver': 'कोई सर्वर नहीं · कोई खाता नहीं · कोई विज्ञापन नहीं',
@@ -86,7 +86,7 @@
       'footer.tag': '· रोज़मर्रा की फ़ाइलों के लिए निजी कार्यक्षेत्र'
     },
     es: {
-      'nav.guide': 'Guía', 'nav.privacy': 'Privacidad', 'nav.source': 'Código',
+      'nav.guide': 'Guía', 'nav.guides': 'Casos reales', 'nav.privacy': 'Privacidad', 'nav.source': 'Código',
       'thesis.h1a': 'Nada sale', 'thesis.h1b': 'de esta sala.',
       'thesis.p': 'Elige un proceso, suelta tus archivos y obtén copias limpias con un comprobante — todo en esta pestaña.',
       'meta.noserver': 'SIN SERVIDOR · SIN CUENTA · SIN ANUNCIOS',
