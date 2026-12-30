@@ -43,6 +43,8 @@ const REPO = 'https://github.com/Anji-91/CleanRoom/blob/main/';
  'CHANGELOG.html', 'CODE_OF_CONDUCT.html', 'CONTRIBUTING.md'].forEach(function (name) {
   html = html.split('href="' + name + '"').join('href="' + REPO + name + '"');
 });
+html = html.split('href="media/CleanRoom-beginner-intro.mp4"')
+  .join('href="https://anji-91.github.io/CleanRoom/media/CleanRoom-beginner-intro.mp4"');
 
 const inlineGuide = `
 <section id="guide" class="verify" style="margin-top:1.5rem">

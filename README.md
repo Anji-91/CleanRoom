@@ -35,6 +35,7 @@ The site itself needs no build step; these scripts only regenerate the two gener
 
 ## How to use it
 
+- **New here? Watch the [47-second narrated beginner intro](media/CleanRoom-beginner-intro.mp4)** — a real screen walkthrough with captions.
 - **Online:** open the published site (GitHub Pages link in the repository About section).
 - **One file for a USB stick:** download [`dist/CleanRoom.html`](dist/CleanRoom.html) (~680 KB) — a single self-contained file with all styles, code, and an in-file guide and privacy page. Copy it to a USB drive and double-click on any laptop, with no internet.
 - **Offline on your computer:** click **Download offline copy (ZIP)** on the site, or download this repository as ZIP, unzip it, and **double-click `index.html`**. It works directly from your hard drive or a USB stick.

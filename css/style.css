@@ -128,6 +128,8 @@ a:hover { color: var(--blue); }
 }
 .thesis h1 em { font-style: normal; color: var(--blue); }
 .thesis p { margin: 0; max-width: 38rem; color: var(--muted); font-size: 1.02rem; }
+.thesis .intro-link { margin-top: .7rem; font-size: .9rem; }
+.thesis .intro-link a { font-weight: 700; }
 .thesis-side {
   display: flex; flex-direction: column; gap: .35rem; text-align: right;
   border-right: 2px solid var(--blue); padding-right: .85rem;
