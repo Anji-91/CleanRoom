@@ -35,7 +35,7 @@ The site itself needs no build step; these scripts only regenerate the two gener
 
 ## How to use it
 
-- **New here? Watch the [47-second narrated beginner intro](media/CleanRoom-beginner-intro.mp4)** — a real screen walkthrough with captions.
+- **New here? Watch the [1-minute narrated beginner walkthrough](media/CleanRoom-beginner-intro.mp4)** — a real screen demo of all 6 procedures, with captions and [harmless trial files](trial-files/) you can download and follow along with.
 - **Online:** open the published site (GitHub Pages link in the repository About section).
 - **One file for a USB stick:** download [`dist/CleanRoom.html`](dist/CleanRoom.html) (~680 KB) — a single self-contained file with all styles, code, and an in-file guide and privacy page. Copy it to a USB drive and double-click on any laptop, with no internet.
 - **Offline on your computer:** click **Download offline copy (ZIP)** on the site, or download this repository as ZIP, unzip it, and **double-click `index.html`**. It works directly from your hard drive or a USB stick.
@@ -84,7 +84,9 @@ CleanRoom/
 ├── js/jobs/            Six jobs: clean, readable, upload, checkup, packet, audit
 ├── lib/pdf-lib.min.js  Vendored PDF library (MIT, offline)
 ├── recipes/            Community recipe JSON files (PRs welcome)
-├── scripts/            build-recipes.js + build-single-file.js
+├── trial-files/        Harmless synthetic samples used in the video (try them yourself)
+├── media/              Narrated beginner walkthrough MP4
+├── scripts/            build-recipes.js + build-single-file.js + make-trial-files.js
 ├── dist/CleanRoom.html One-file offline USB edition (~680 KB)
 ├── guides.html         Plain-language real-life walkthroughs
 ├── CONTRIBUTING.md     How to add a recipe or report a problem
